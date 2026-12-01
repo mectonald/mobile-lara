@@ -108,15 +108,10 @@ footer .mao{font-size:30px}
 .bolha.cheia{transform:scale(1.8)}.bolha.solta{transition-duration:6s}
 .bolha svg{width:76px}
 .respira{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:20px}
-.lago{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:16px;background:linear-gradient(#9fcb8b,#6fa96a)}
-.toca{position:relative;aspect-ratio:1;border-radius:50%;padding:0;background:radial-gradient(ellipse at 50% 70%,#5f9fb4 0 55%,#3e7790 56% 62%,transparent 63%);overflow:hidden;touch-action:manipulation}
-.toca svg{position:absolute;left:8%;width:84%;bottom:-70%;transition:bottom .18s ease-out}
-.toca.sobe svg{bottom:18%}
-.toca.ganhou svg{bottom:18%}
-.toca .tg{position:absolute;left:58%;top:8%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcf6b,#f08a1c);opacity:0;transition:opacity .15s}
-.toca.ganhou .tg{opacity:1}
-.vestir{background:linear-gradient(#cfe8c4,#9fcb8b);border-radius:16px;padding:10px 16px 0}
-.vestir svg{display:block;width:100%;max-width:360px;margin:0 auto;height:auto}
+.vestir{border-radius:16px;overflow:hidden}
+.vestir svg{display:block;width:100%;height:auto}
+.ops.lk{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 10px}.ops.lk button{flex:none;min-height:40px;padding:6px 14px;font-size:14px;background:var(--mata);color:#fff}
+.cat .ops{flex:1}
 .look{text-align:center;font-family:Caveat,cursive;font-size:26px;color:var(--mata);margin:10px 0 6px}
 .cats{display:grid;gap:10px}
 .cat{display:flex;align-items:center;gap:8px}
@@ -277,20 +272,14 @@ footer .mao{font-size:30px}
   <p>Feitos com as coisas que você gosta. Não dá pra perder em nenhum, nem sendo bocó. Testei.</p>
 
   <div class="jogo">
-   <h3>Capivaras no lago</h3>
-   <p>As capivaras vão aparecendo no lago. Toca nelas pra dar uma tangerina. A cada cinco, uma delas te conta uma coisa.</p>
-   <div class="lago" id="lago"></div>
-   <div class="linha"><button id="iniLago">começar</button><span class="dica" id="lagoPl">0 tangerinas</span></div>
-   <p class="fim" id="lagoMsg" aria-live="polite"></p>
-  </div>
-
-  <div class="jogo">
    <h3>Veste a capivara</h3>
-   <p>Monta o look da capivara do seu jeito. Depois manda pro Tonas pra ele dar nota (vai ser 10).</p>
-   <div class="vestir"><svg id="capiV" viewBox="0 -8 90 74" role="img" aria-label="Capivara para vestir"></svg></div>
+   <p>Escolhe um look pronto ou monta do zero, peça por peça. Depois manda pro Tonas dar nota (vai ser 10).</p>
+   <div class="vestir"><svg id="capiV" viewBox="-4 -14 96 84" role="img" aria-label="Capivara para vestir"></svg></div>
    <p class="look" id="lookNome"></p>
+   <p class="dica" style="margin:0 0 6px">Looks prontos</p>
+   <div class="ops lk" id="looks"></div>
    <div class="cats" id="cats"></div>
-   <div class="linha"><button class="btn2" id="vSorte">look aleatório</button><a class="pill" id="vMandar" href="#">mandar pro Tonas</a></div>
+   <div class="linha"><button class="btn2" id="vSorte">look aleatório</button><button class="btn2" id="vLimpa">tirar tudo</button><a class="pill" id="vMandar" href="#">mandar pro Tonas</a></div>
   </div>
 
   <div class="jogo">
@@ -449,32 +438,116 @@ const MOM=[
 ];
 $('#momentos').innerHTML=MOM.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('');
 
-/* capivaras no lago */
 const CAPI='<svg viewBox="0 0 84 64" aria-hidden="true"><ellipse cx="40" cy="60" rx="32" ry="3.5" fill="#00000022"/> <rect x="15" y="48" width="9" height="12" rx="4" fill="#6b432a"/><rect x="50" y="48" width="9" height="12" rx="4" fill="#6b432a"/> <path d="M6 40q0-20 30-21q20 0 30 6q4 4 2 14q-2 14-30 15q-32 0-32-14z" fill="#9b6a45"/> <path d="M14 46q20 8 44 0q-6 7-22 7t-22-7z" fill="#c99a72" opacity=".6"/> <path d="M14 30q6-4 12-2M22 26q6-3 12-1M34 25q6-2 11 0M12 37q5-3 10-2" stroke="#6b432a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/> <rect x="24" y="48" width="9" height="12" rx="4" fill="#7a4f32"/><rect x="59" y="47" width="9" height="12" rx="4" fill="#7a4f32"/> <path d="M54 22q4-12 18-11q12 1 12 14q0 10-6 13q-8 4-18 1q-8-4-6-17z" fill="#9b6a45"/> <path d="M70 24q12-1 14 6q1 7-6 8q-8 0-10-6z" fill="#6b432a"/> <ellipse cx="79" cy="28" rx="1.6" ry="1.1" fill="#2a1a10"/> <path d="M74 35q3 2 6 0" stroke="#2a1a10" stroke-width="1.2" fill="none" stroke-linecap="round"/> <ellipse cx="58" cy="12" rx="4.5" ry="3.5" fill="#6b432a"/><ellipse cx="58" cy="12.5" rx="2.2" ry="1.6" fill="#c48a74"/> <ellipse cx="66" cy="20" rx="2.8" ry="2.4" fill="#2a1a10"/><circle cx="67" cy="19" r=".9" fill="#fff"/> <ellipse cx="65" cy="27" rx="3.5" ry="2" fill="#ff9e8a" opacity=".45"/></svg><span class="tg"></span>';
-const FRASES=['Você deixa qualquer lugar mais leve.','Sua gentileza é rara, cuida bem dela.','Você é a pessoa que a capivara escolheria pra dividir o lago.','A capivara disse que você é bocó. Mas disse com carinho.','Pronto, todas as capivaras de barriga cheia. Você é foda, soninho.'];
-const lago=$('#lago');lago.innerHTML=Array.from({length:9},(_,i)=>`<button class="toca" data-i="${i}" aria-label="buraco ${i+1}">${CAPI}</button>`).join('');
-const tocas=[...lago.children];let jogando=false,pts=0,tim;
-const sobe=()=>{if(!jogando)return;const livres=tocas.filter(t=>!t.classList.contains('sobe'));const t=livres[Math.floor(Math.random()*livres.length)];if(t){t.classList.add('sobe');setTimeout(()=>t.classList.remove('sobe'),1300)}tim=setTimeout(sobe,650)};
-lago.addEventListener('pointerdown',e=>{const t=e.target.closest('.toca');if(!jogando||!t||!t.classList.contains('sobe'))return;t.classList.remove('sobe');t.classList.add('ganhou');setTimeout(()=>t.classList.remove('ganhou'),600);pts++;$('#lagoPl').textContent=pts+(pts==1?' tangerina':' tangerinas');if(pts%5==0)$('#lagoMsg').textContent=FRASES[Math.min(pts/5-1,4)];if(pts>=25){jogando=false;clearTimeout(tim);$('#iniLago').textContent='jogar de novo';$('#iniLago').hidden=false}});
-$('#iniLago').onclick=()=>{pts=0;$('#lagoPl').textContent='0 tangerinas';$('#lagoMsg').textContent='';jogando=true;$('#iniLago').hidden=true;clearTimeout(tim);sobe()};
-
 /* veste a capivara */
+const FEET=[[15,60],[24,60],[50,60],[59,59]];
+const CORPO='M6 40q0-20 30-21q20 0 30 6q4 4 2 14q-2 14-30 15q-32 0-32-14z';
+const DEFS=`<defs><clipPath id="cpC"><path d="${CORPO}"/></clipPath><clipPath id="cpCrop"><rect x="30" y="0" width="60" height="38"/></clipPath>
+<pattern id="pBol" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#d8443a"/><circle cx="3" cy="3" r="1.2" fill="#fff"/></pattern>
+<pattern id="pBolR" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f7c6d4"/><circle cx="2.5" cy="2.5" r=".9" fill="#fff"/></pattern>
+<pattern id="pList" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><rect width="4" height="2" fill="#24365e"/></pattern>
+<pattern id="pListR" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#fff"/><rect width="3" height="1.5" fill="#e0443a"/></pattern>
+<pattern id="pXad" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f2c230"/><path d="M0 2h8M2 0v8" stroke="#1d2b22" stroke-width=".7"/><path d="M0 6h8M6 0v8" stroke="#fff" stroke-width=".5"/></pattern>
+<pattern id="pXadR" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4a7c1"/><path d="M0 2h8M2 0v8" stroke="#c94f7c" stroke-width=".7"/><path d="M0 6h8M6 0v8" stroke="#fff" stroke-width=".5"/></pattern>
+<pattern id="pOnc" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#e6b26a"/><ellipse cx="2.5" cy="2.5" rx="1.6" ry="1.1" fill="none" stroke="#4a2c15" stroke-width=".8"/><ellipse cx="7" cy="6.5" rx="1.4" ry="1" fill="#4a2c15"/></pattern>
+<pattern id="pFlor" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#fbe3ea"/><g fill="#e8638f"><circle cx="2" cy="2" r=".8"/><circle cx="3.2" cy="2" r=".8"/><circle cx="2.6" cy="1" r=".8"/><circle cx="2.6" cy="3" r=".8"/></g><circle cx="2.6" cy="2" r=".5" fill="#ffd166"/><circle cx="5.6" cy="5.6" r=".6" fill="#7fae74"/></pattern>
+<pattern id="pJeans" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#5b80b2"/><path d="M0 3l3-3" stroke="#7d9ccb" stroke-width=".5"/></pattern>
+<pattern id="pBri" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#d9b44a"/><circle cx="1" cy="1" r=".6" fill="#fff6c8"/><circle cx="2.4" cy="2.2" r=".5" fill="#a98420"/></pattern>
+<pattern id="pBriP" width="3" height="3" patternUnits="userSpaceOnUse"><rect width="3" height="3" fill="#2a2440"/><circle cx="1" cy="1" r=".6" fill="#c9b8f0"/><circle cx="2.4" cy="2.2" r=".4" fill="#fff"/></pattern>
+<linearGradient id="gCet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3ae"/><stop offset="1" stop-color="#fff2dc"/></linearGradient>
+<radialGradient id="gSpot" cx=".5" cy=".3" r=".6"><stop offset="0" stop-color="#fff7d6" stop-opacity=".8"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient></defs>`;
+const BG={
+ campo:'<rect x="-4" y="-14" width="96" height="84" fill="url(#gCet)"/><circle cx="18" cy="2" r="7" fill="#ffc94a"/><path d="M-4 44q30-10 96 0v26H-4z" fill="#9fcb8b"/><path d="M-4 54q40-8 96 2v14H-4z" fill="#7fae74"/>',
+ palco:'<rect x="-4" y="-14" width="96" height="84" fill="#2b1a2e"/><ellipse cx="44" cy="20" rx="40" ry="50" fill="url(#gSpot)"/><path d="M-4 -14h18q-4 40 2 84H-4z" fill="#a3243b"/><path d="M92 -14H74q4 40-2 84h20z" fill="#a3243b"/><path d="M-4 -14h96v8q-48 6-96 0z" fill="#c0392b"/><path d="M8 -14q-2 40 3 84M80 -14q2 40-3 84" stroke="#7a1a2c" stroke-width="2" fill="none"/><rect x="-4" y="58" width="96" height="12" fill="#8a5a3c"/><path d="M-4 61h96M-4 65h96" stroke="#6b432a" stroke-width=".6"/>',
+ passarela:'<rect x="-4" y="-14" width="96" height="84" fill="#1d1d2b"/><path d="M30 70L40 30h8l10 40z" fill="#f4a7c1"/><g fill="#fff"><circle cx="4" cy="10" r="1.6"/><circle cx="12" cy="24" r="1.2"/><circle cx="80" cy="6" r="1.8"/><circle cx="86" cy="26" r="1.2"/><circle cx="6" cy="40" r="1.4"/><circle cx="84" cy="44" r="1.6"/></g><path d="M4 10l-3-3M80 6l3-3" stroke="#fff" stroke-width=".6"/><rect x="-4" y="58" width="96" height="12" fill="#c94f7c"/>',
+ quarto:'<rect x="-4" y="-14" width="96" height="84" fill="#e8d9f3"/><rect x="58" y="-8" width="26" height="24" rx="2" fill="#bfe3ee" stroke="#fff" stroke-width="2"/><path d="M71 -8v24M58 4h26" stroke="#fff" stroke-width="1.5"/><path d="M4 -6q6 6 12 0q6 6 12 0" stroke="#f4a7c1" stroke-width="1.5" fill="none"/><g fill="#ffd166"><circle cx="4" cy="-6" r="1"/><circle cx="16" cy="-6" r="1"/><circle cx="28" cy="-6" r="1"/></g><rect x="-4" y="56" width="96" height="14" fill="#c8a8e0"/><ellipse cx="40" cy="62" rx="36" ry="4" fill="#f4a7c1"/>',
+ praia:'<rect x="-4" y="-14" width="96" height="84" fill="#bfe3ee"/><circle cx="76" cy="-2" r="7" fill="#ffd166"/><path d="M-4 40h96v10H-4z" fill="#5f9fb4"/><path d="M-4 42q12-3 24 0t24 0 24 0 24 0" stroke="#fff" stroke-width="1" fill="none"/><path d="M-4 48q48-6 96 0v22H-4z" fill="#f3dca8"/>'
+};
+const top=(fill,extra='')=>`<g clip-path="url(#cpC)"><rect x="0" y="10" width="72" height="52" fill="${fill}"/>${extra}<path d="M14 47q20 8 44 0" stroke="#00000022" stroke-width="3" fill="none"/></g>`;
+const crop=(fill,extra='')=>`<g clip-path="url(#cpC)"><g clip-path="url(#cpCrop)"><rect x="0" y="10" width="72" height="52" fill="${fill}"/>${extra}</g></g>`;
+const barra=(fill,c='')=>`<path d="M10 47q26 13 54 0l3 7q-30 12-60 0z" fill="${fill}"/>${c}`;
+const tutu=(a,b,c)=>{let o=`<path d="M7 40q30 13 60 0l2 6q-32 13-64 0z" fill="${a}"/>`;for(let x=6;x<=68;x+=4.4)o+=`<ellipse cx="${x}" cy="${47+Math.sin(x/9)*1.2}" rx="4.2" ry="3" fill="${b}"/>`;for(let x=8;x<=66;x+=4.4)o+=`<ellipse cx="${x}" cy="${50+Math.cos(x/7)}" rx="3.8" ry="2.4" fill="${a}"/>`;return o+`<path d="M8 41q29 12 58 0" stroke="${c}" stroke-width="2.2" fill="none"/>`};
+const pes=f=>FEET.map(([x,y])=>f(x,y)).join('');
+const tira=(x1,y1,x2,y2,c,w=1.2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}"/>`;
 const VEST=[
- ['Cabeça',[['nada',''],['chapéu de palha','<ellipse cx="64" cy="11" rx="15" ry="3.5" fill="#e8c46a"/><path d="M56 11q1-10 8-10t8 10z" fill="#e8c46a"/><rect x="56.5" y="7.5" width="15" height="2.6" fill="#c0392b"/>'],['coroa','<path d="M55 12l2-9 4 5 3-8 3 8 4-5 2 9z" fill="#ffc94a" stroke="#d49a1c" stroke-width=".8"/><circle cx="64" cy="5" r="1.3" fill="#e0443a"/><circle cx="58" cy="9" r=".9" fill="#5b8fb0"/><circle cx="70" cy="9" r=".9" fill="#5b8fb0"/>'],['boné','<path d="M54 13q0-10 10-10t10 10z" fill="#3e7790"/><path d="M72 12q9 0 10 3H71z" fill="#2c5a70"/><circle cx="64" cy="3" r="1.2" fill="#2c5a70"/>'],['tangerina','<circle cx="63" cy="6" r="6.5" fill="#f39a26"/><circle cx="61" cy="4" r="2" fill="#ffd08a"/><path d="M63 -.5q4-5 8-3q-3 5-8 3z" fill="#4f8a3e"/>'],['flor','<g fill="#ff8fb1"><circle cx="56" cy="5" r="2.4"/><circle cx="60" cy="5" r="2.4"/><circle cx="58" cy="2" r="2.4"/><circle cx="58" cy="8" r="2.4"/></g><circle cx="58" cy="5" r="1.8" fill="#ffd166"/>']]],
- ['Óculos',[['nada',''],['redondo','<circle cx="66" cy="20" r="4.2" fill="#ffffff40" stroke="#1d2b22" stroke-width="1.2"/><path d="M70.2 20h5M61.8 19l-7-2" stroke="#1d2b22" stroke-width="1.2"/>'],['de sol','<rect x="60.5" y="16.5" width="11" height="6.5" rx="2.5" fill="#1d2b22"/><path d="M62 18h4" stroke="#ffffff66" stroke-width="1"/><path d="M71.5 19h5M60.5 19l-6-2" stroke="#1d2b22" stroke-width="1.2"/>'],['coração','<path d="M66 24.5l-5-5a2.8 2.8 0 0 1 5-3.2 2.8 2.8 0 0 1 5 3.2z" fill="#e0443a" opacity=".85"/><path d="M71 19h5M61 19l-6-2" stroke="#e0443a" stroke-width="1.2"/>'],['estrela','<path d="M66 15l1.5 3.3 3.6.4-2.7 2.4.8 3.5-3.2-1.8-3.2 1.8.8-3.5-2.7-2.4 3.6-.4z" fill="#ffd166" stroke="#d49a1c" stroke-width=".6"/><path d="M71 19h5M61 19l-6-2" stroke="#d49a1c" stroke-width="1.2"/>']]],
- ['Pescoço',[['nada',''],['cachecol','<path d="M51 29q7 9 16 6l1 5.5q-10 3.5-18-5z" fill="#e0443a"/><path d="M50 30l-3 12h5l2-10z" fill="#c22e26"/><path d="M53 33l13-1M52 36l14 0" stroke="#ffd0c8" stroke-width=".8"/>'],['laço','<path d="M58 37l-7-4.5v9zM58 37l7-4.5v9z" fill="#ff8fb1"/><circle cx="58" cy="37" r="2.2" fill="#e8638f"/>'],['colar de flores','<g fill="#ffd166"><circle cx="52" cy="31" r="2"/><circle cx="54" cy="35" r="2"/><circle cx="58" cy="38" r="2"/><circle cx="63" cy="38" r="2"/><circle cx="67" cy="36" r="2"/></g><g fill="#ff8fb1"><circle cx="53" cy="33" r="1.4"/><circle cx="56" cy="37" r="1.4"/><circle cx="60.5" cy="38.6" r="1.4"/><circle cx="65" cy="37.4" r="1.4"/></g>'],['gravata','<path d="M60 36l-3 3 3 12 3-12z" fill="#3e7790"/><path d="M57.5 34h5l-2.5 3z" fill="#2c5a70"/>']]],
- ['Companhia',[['ninguém',''],['passarinho','<ellipse cx="30" cy="16" rx="6" ry="4.5" fill="#ffd166"/><circle cx="35" cy="12.5" r="3.4" fill="#ffd166"/><path d="M38 12.5l3.5 1-3.5 1.2z" fill="#f08a1c"/><circle cx="35.8" cy="11.8" r=".8" fill="#1d2b22"/><path d="M25 15q-4-1-5 2" stroke="#e8b84a" stroke-width="2" fill="none"/><path d="M29 15q2 3 5 1" stroke="#e8b84a" stroke-width="1.2" fill="none"/>'],['borboleta','<path d="M30 16q-7-9-11-2q2 7 11 2zM30 16q7-9 11-2q-2 7-11 2z" fill="#8cc4dc"/><path d="M30 17q-5 6-8 3q2-4 8-3zM30 17q5 6 8 3q-2-4-8-3z" fill="#c9b8f0"/><rect x="29.4" y="12" width="1.2" height="9" rx=".6" fill="#1d2b22"/>'],['joaninha','<circle cx="30" cy="18" r="4.5" fill="#e0443a"/><path d="M30 13.5v9" stroke="#1d2b22" stroke-width=".8"/><circle cx="30" cy="13.5" r="2" fill="#1d2b22"/><circle cx="28" cy="18" r=".9" fill="#1d2b22"/><circle cx="32" cy="19" r=".9" fill="#1d2b22"/>'],['outra capivara','<g transform="translate(14 6) scale(.32)">'+CAPI.split('<svg viewBox="0 0 84 64" aria-hidden="true">')[1].split('</svg>')[0]+'</g>']]]
+ ['Fundo',[['campo',BG.campo],['palco de balé',BG.palco],['passarela',BG.passarela],['quarto rosa',BG.quarto],['praia',BG.praia]],1],
+ ['Roupa',[['nada',''],
+  ['collant de balé',top('#f9d3dc','<ellipse cx="34" cy="28" rx="18" ry="5" fill="#ffffff55"/><path d="M50 22q4 10 12 14" stroke="#f0aab9" stroke-width="2" fill="none"/>')],
+  ['collant preto',top('#26222e','<ellipse cx="34" cy="28" rx="18" ry="5" fill="#ffffff22"/>')],
+  ['moletom oversized',top('#f6a5c0','<rect x="24" y="38" width="20" height="9" rx="3" fill="#e98aab"/><path d="M50 22q6 8 14 10" stroke="#e98aab" stroke-width="5" fill="none"/><path d="M58 33v7M61 33v6" stroke="#fff" stroke-width=".9"/>')],
+  ['camiseta listrada',top('url(#pList)')],
+  ['jaqueta jeans',top('url(#pJeans)','<path d="M50 22l6 12 6-6M30 20v34M10 30h50" stroke="#c9a35a" stroke-width=".7" fill="none" stroke-dasharray="1.4 1"/><g fill="#c9a35a"><circle cx="33" cy="28" r="1"/><circle cx="33" cy="38" r="1"/><circle cx="33" cy="48" r="1"/></g>')],
+  ['jaqueta de couro',top('#1f1f24','<path d="M50 21l7 13 6-7" fill="#2d2d33" stroke="#555" stroke-width=".6"/><path d="M46 22l-8 32" stroke="#c8c8cc" stroke-width="1" stroke-dasharray="1 .6"/><circle cx="40" cy="30" r="1" fill="#c8c8cc"/><ellipse cx="30" cy="26" rx="14" ry="4" fill="#ffffff18"/>')],
+  ['cardigan de tricô',top('#f3e6cc','<path d="M0 0" /><g stroke="#e2cfa8" stroke-width=".8">'+Array.from({length:14},(_,i)=>`<path d="M${4+i*5} 18v40"/>`).join('')+'</g><path d="M52 22l-6 34" stroke="#d9bf8c" stroke-width="1.4"/><g fill="#a0784a"><circle cx="50" cy="30" r="1.1"/><circle cx="48.6" cy="38" r="1.1"/><circle cx="47.2" cy="46" r="1.1"/></g>')],
+  ['conjunto xadrez amarelo',top('url(#pXad)','<path d="M50 21l6 12 6-6" fill="#f2c230" stroke="#1d2b22" stroke-width=".5"/>')],
+  ['xadrez rosa',top('url(#pXadR)')],
+  ['oncinha',top('url(#pOnc)')],
+  ['cropped branco',crop('#fff','<path d="M34 30h40" stroke="#eee" stroke-width="1"/>')],
+  ['cropped rosa',crop('#f4a7c1')],
+  ['vestido de bolinhas',top('url(#pBol)')+barra('url(#pBol)')],
+  ['vestido floral',top('url(#pFlor)')+barra('url(#pFlor)','<path d="M7 54q30 12 60 0" stroke="#e8638f" stroke-width="1" fill="none"/>')],
+  ['vestido de brilho',top('url(#pBri)')+barra('url(#pBri)')],
+  ['vestido de festa preto',top('url(#pBriP)')+barra('url(#pBriP)')],
+  ['vestido rosa coquette',top('#f9c5d5','<path d="M20 24q4 4 0 8M30 22q4 4 0 8M40 22q4 4 0 8" stroke="#fff" stroke-width="1" fill="none"/>')+barra('#f9c5d5','<path d="M7 54q30 12 60 0" stroke="#fff" stroke-width="1.6" stroke-dasharray="2 1.4" fill="none"/>')]]],
+ ['Saia',[['nada',''],['tutu rosa',tutu('#f7b7c8','#fcd6e0','#e8638f')],['tutu branco de cisne',tutu('#ffffff','#eef3f7','#c9d4de')+'<g fill="#c9d4de"><circle cx="20" cy="45" r=".7"/><circle cx="36" cy="49" r=".7"/><circle cx="52" cy="46" r=".7"/></g>'],['tutu preto de cisne negro',tutu('#26222e','#3a3446','#c9b8f0')],['tutu lilás',tutu('#c9b8f0','#e0d6f7','#9b85d6')],['saia xadrez pregueada','<path d="M8 41q29 12 58 0l3 10q-32 12-64 0z" fill="url(#pXad)"/><g stroke="#1d2b22" stroke-width=".5" opacity=".5">'+Array.from({length:12},(_,i)=>`<path d="M${10+i*5} ${45+(i>5?0:0)}v9"/>`).join('')+'</g>'],['saia xadrez rosa','<path d="M8 41q29 12 58 0l3 10q-32 12-64 0z" fill="url(#pXadR)"/>'],['saia jeans','<path d="M8 41q29 12 58 0l2 8q-31 11-62 0z" fill="url(#pJeans)"/><path d="M7 48q30 11 61 0" stroke="#c9a35a" stroke-width=".7" stroke-dasharray="1.4 1" fill="none"/>'],['saia de tule longa','<path d="M8 41q29 12 58 0l4 14q-33 12-66 0z" fill="#f7b7c8" opacity=".85"/><path d="M6 52q30 12 62 0" stroke="#fcd6e0" stroke-width="2" fill="none"/>']]],
+ ['Pés',[['descalça',''],
+  ['sapatilha de ponta',pes((x,y)=>`<rect x="${x-.5}" y="${y-4}" width="10" height="4.5" rx="2" fill="#f7b7c8"/>`+tira(x,y-4,x+9,y-9,'#f0aab9')+tira(x+9,y-4,x,y-9,'#f0aab9'))],
+  ['tênis branco',pes((x,y)=>`<rect x="${x-1}" y="${y-4}" width="11.5" height="5" rx="2" fill="#fff"/><rect x="${x-1}" y="${y}" width="11.5" height="1.5" rx=".7" fill="#ccc"/><path d="M${x+2} ${y-3}h4" stroke="#7fae74" stroke-width=".8"/>`)],
+  ['all star preto',pes((x,y)=>`<rect x="${x-1}" y="${y-5}" width="11.5" height="6" rx="2" fill="#1f1f24"/><rect x="${x-1}" y="${y}" width="11.5" height="1.6" fill="#fff"/><circle cx="${x+9}" cy="${y-1.5}" r="1.6" fill="#fff"/>`)],
+  ['botas de cano alto',pes((x,y)=>`<rect x="${x-.8}" y="${y-11}" width="10.6" height="12" rx="2" fill="#2a2024"/><rect x="${x+7}" y="${y}" width="2.6" height="2" fill="#2a2024"/><path d="M${x} ${y-10}h9" stroke="#4a3a40" stroke-width=".8"/>`)],
+  ['botas de cowgirl rosa',pes((x,y)=>`<rect x="${x-.8}" y="${y-10}" width="10.6" height="11" rx="2" fill="#f4a7c1"/><path d="M${x+2} ${y-7}q2.5 3 5 0" stroke="#fff" stroke-width=".8" fill="none"/><rect x="${x+7}" y="${y}" width="2.6" height="2" fill="#c94f7c"/>`)],
+  ['salto vermelho',pes((x,y)=>`<path d="M${x} ${y-3}h10l-1 3h-3l-1 2h-1l-1-2h-3z" fill="#c0242b"/><rect x="${x+.5}" y="${y}" width="1.2" height="2.4" fill="#c0242b"/>`)],
+  ['meias listradas',pes((x,y)=>`<rect x="${x}" y="${y-10}" width="9" height="10" fill="url(#pListR)"/>`)],
+  ['meia branca e mary jane',pes((x,y)=>`<rect x="${x}" y="${y-9}" width="9" height="6" fill="#fff"/><rect x="${x-.6}" y="${y-3.5}" width="10.2" height="4.5" rx="2" fill="#1f1f24"/>`+tira(x,y-3,x+9,y-3,'#1f1f24',1))],
+  ['pantufa fofinha',pes((x,y)=>`<ellipse cx="${x+4.5}" cy="${y-1.5}" rx="6.5" ry="3.6" fill="#fcd6e0"/><circle cx="${x+3}" cy="${y-4.5}" r="1.4" fill="#fcd6e0"/><circle cx="${x+6}" cy="${y-4.5}" r="1.4" fill="#fcd6e0"/>`)]]],
+ ['Pescoço',[['nada',''],['colar de pérolas','<g fill="#fffaf0" stroke="#d8cfc0" stroke-width=".3">'+Array.from({length:9},(_,i)=>{const t=i/8;return `<circle cx="${51+t*16}" cy="${30+Math.sin(t*Math.PI)*7+t*2}" r="1.3"/>`}).join('')+'</g>'],['choker','<path d="M52 30q7 7 15 5" stroke="#1f1f24" stroke-width="2.2" fill="none"/><circle cx="60" cy="35.5" r="1.2" fill="#c9b8f0"/>'],['lacinho','<path d="M58 37l-7-4.5v9zM58 37l7-4.5v9z" fill="#ff8fb1"/><circle cx="58" cy="37" r="2.2" fill="#e8638f"/>'],['lenço de seda','<path d="M51 29q7 9 16 6l1 4q-10 4-18-4z" fill="#5b8fb0"/><path d="M57 37l-3 7 5-1 1-5z" fill="#4a7d9c"/><g fill="#ffd166"><circle cx="56" cy="35" r=".6"/><circle cx="62" cy="36" r=".6"/></g>'],['cachecol','<path d="M51 29q7 9 16 6l1 5.5q-10 3.5-18-5z" fill="#e0443a"/><path d="M50 30l-3 12h5l2-10z" fill="#c22e26"/>'],['colar de flores','<g fill="#ffd166"><circle cx="52" cy="31" r="2"/><circle cx="54" cy="35" r="2"/><circle cx="58" cy="38" r="2"/><circle cx="63" cy="38" r="2"/><circle cx="67" cy="36" r="2"/></g><g fill="#ff8fb1"><circle cx="53" cy="33" r="1.4"/><circle cx="56" cy="37" r="1.4"/><circle cx="60.5" cy="38.6" r="1.4"/><circle cx="65" cy="37.4" r="1.4"/></g>']]],
+ ['Bolsa',[['nenhuma',''],['bolsa baguete','<path d="M50 24L44 42" stroke="#3a2a20" stroke-width="1"/><rect x="36" y="41" width="14" height="6" rx="2" fill="#f4a7c1"/><rect x="41" y="42.5" width="4" height="1.6" rx=".6" fill="#d9b44a"/>'],['bolsa de pérolas','<path d="M50 24L44 41" stroke="#fffaf0" stroke-width="1.6" stroke-dasharray=".1 1.8" stroke-linecap="round"/><rect x="37" y="40" width="13" height="8" rx="3" fill="#fffaf0" stroke="#d8cfc0" stroke-width=".5"/>'],['bolsa de coração','<path d="M50 24L44 40" stroke="#c0242b" stroke-width="1"/><path d="M43 50l-6-6a3.4 3.4 0 0 1 6-3.6 3.4 3.4 0 0 1 6 3.6z" fill="#e0443a"/>'],['ecobag','<path d="M50 23L46 40M44 23L42 40" stroke="#e8dcc0" stroke-width="1.2"/><rect x="36" y="39" width="14" height="13" rx="1" fill="#f3e6cc"/><path d="M40 45q3-3 6 0" stroke="#7fae74" stroke-width="1" fill="none"/>'],['mochilinha','<rect x="22" y="16" width="16" height="15" rx="5" fill="#c9b8f0"/><rect x="25" y="23" width="10" height="6" rx="2" fill="#b39ee6"/><path d="M38 20q8 4 10 16" stroke="#9b85d6" stroke-width="1.6" fill="none"/>']]],
+ ['Cabeça',[['nada',''],
+  ['coque de bailarina','<circle cx="57" cy="7" r="4.5" fill="#6b432a"/><path d="M53.5 9.5q3.5 2.5 7 0" stroke="#f4a7c1" stroke-width="1.6" fill="none"/>'],
+  ['tiara de bailarina','<path d="M56 12q8-6 16 0" stroke="#d8dde3" stroke-width="1.6" fill="none"/><path d="M60 8l1-4 1 4M63.5 7l1-5 1 5M67 8l1-4 1 4" stroke="#d8dde3" stroke-width="1.2" fill="none"/><circle cx="64.5" cy="2.5" r="1" fill="#bfe3ee"/>'],
+  ['laço gigante','<path d="M58 8l-9-6v13zM58 8l9-6v13z" fill="#f7a1bd"/><path d="M57 9l-3 8M59 9l3 8" stroke="#f7a1bd" stroke-width="2"/><circle cx="58" cy="8" r="2.6" fill="#e8638f"/>'],
+  ['boina','<ellipse cx="62" cy="10" rx="11" ry="4.5" fill="#c0242b" transform="rotate(-10 62 10)"/><circle cx="62" cy="5.5" r="1.2" fill="#c0242b"/>'],
+  ['bucket hat','<path d="M54 12q1-9 10-9t10 9z" fill="#f3e6cc"/><path d="M51 12q13 5 26 0l-2 3q-11 3-22 0z" fill="#e2cfa8"/>'],
+  ['chapéu de cowgirl rosa','<path d="M57 9q0-8 7-8t7 8z" fill="#f4a7c1"/><path d="M50 9q14 6 28 0q2-3 1-5q-2 4-8 5h-14q-6-1-8-5q-1 2 1 5z" fill="#f4a7c1"/><path d="M57 8h14" stroke="#c94f7c" stroke-width="1.2"/>'],
+  ['fone de ouvido','<path d="M54 16q0-14 14-12" stroke="#1f1f24" stroke-width="2" fill="none"/><rect x="52" y="12" width="6" height="8" rx="2.5" fill="#f4a7c1"/>'],
+  ['tiara de pérolas','<g fill="#fffaf0" stroke="#d8cfc0" stroke-width=".3">'+Array.from({length:7},(_,i)=>`<circle cx="${56+i*2.6}" cy="${10-Math.sin(i/6*Math.PI)*3}" r="1.3"/>`).join('')+'</g>'],
+  ['coroa de flores','<g fill="#ff8fb1"><circle cx="55" cy="10" r="2.2"/><circle cx="63" cy="7" r="2.2"/><circle cx="71" cy="10" r="2.2"/></g><g fill="#ffd166"><circle cx="59" cy="8" r="2"/><circle cx="67" cy="8" r="2"/></g><g fill="#7fae74"><circle cx="57" cy="7" r="1"/><circle cx="69" cy="7" r="1"/></g>'],
+  ['chapéu de palha','<ellipse cx="64" cy="11" rx="15" ry="3.5" fill="#e8c46a"/><path d="M56 11q1-10 8-10t8 10z" fill="#e8c46a"/><rect x="56.5" y="7.5" width="15" height="2.6" fill="#c0392b"/>'],
+  ['coroa','<path d="M55 12l2-9 4 5 3-8 3 8 4-5 2 9z" fill="#ffc94a" stroke="#d49a1c" stroke-width=".8"/><circle cx="64" cy="5" r="1.3" fill="#e0443a"/>'],
+  ['boné','<path d="M54 13q0-10 10-10t10 10z" fill="#3e7790"/><path d="M72 12q9 0 10 3H71z" fill="#2c5a70"/>'],
+  ['tangerina','<circle cx="63" cy="6" r="6.5" fill="#f39a26"/><circle cx="61" cy="4" r="2" fill="#ffd08a"/><path d="M63 -.5q4-5 8-3q-3 5-8 3z" fill="#4f8a3e"/>']]],
+ ['Óculos',[['nada',''],['gatinho','<path d="M60.5 18q5-2 11 0l2-3q-1 7-7 8t-6-5z" fill="#1f1f24"/><path d="M71.5 19h5M60.5 19l-6-2" stroke="#1f1f24" stroke-width="1.2"/>'],['coração','<path d="M66 24.5l-5-5a2.8 2.8 0 0 1 5-3.2 2.8 2.8 0 0 1 5 3.2z" fill="#e0443a" opacity=".85"/><path d="M71 19h5M61 19l-6-2" stroke="#e0443a" stroke-width="1.2"/>'],['redondo','<circle cx="66" cy="20" r="4.2" fill="#ffffff40" stroke="#1d2b22" stroke-width="1.2"/><path d="M70.2 20h5M61.8 19l-7-2" stroke="#1d2b22" stroke-width="1.2"/>'],['de sol','<rect x="60.5" y="16.5" width="11" height="6.5" rx="2.5" fill="#1d2b22"/><path d="M71.5 19h5M60.5 19l-6-2" stroke="#1d2b22" stroke-width="1.2"/>'],['Y2K azul','<path d="M59 17h14l-2 6h-10z" fill="#7fc8e8" opacity=".8" stroke="#c8c8cc" stroke-width=".6"/><path d="M73 18h4M59 18l-5-2" stroke="#c8c8cc" stroke-width="1"/>'],['estrela','<path d="M66 15l1.5 3.3 3.6.4-2.7 2.4.8 3.5-3.2-1.8-3.2 1.8.8-3.5-2.7-2.4 3.6-.4z" fill="#ffd166" stroke="#d49a1c" stroke-width=".6"/><path d="M71 19h5M61 19l-6-2" stroke="#d49a1c" stroke-width="1.2"/>']]],
+ ['Companhia',[['ninguém',''],['passarinho','<ellipse cx="30" cy="16" rx="6" ry="4.5" fill="#ffd166"/><circle cx="35" cy="12.5" r="3.4" fill="#ffd166"/><path d="M38 12.5l3.5 1-3.5 1.2z" fill="#f08a1c"/><circle cx="35.8" cy="11.8" r=".8" fill="#1d2b22"/>'],['borboleta','<path d="M30 14q-7-9-11-2q2 7 11 2zM30 14q7-9 11-2q-2 7-11 2z" fill="#8cc4dc"/><path d="M30 15q-5 6-8 3q2-4 8-3zM30 15q5 6 8 3q-2-4-8-3z" fill="#c9b8f0"/><rect x="29.4" y="10" width="1.2" height="9" rx=".6" fill="#1d2b22"/>'],['joaninha','<circle cx="30" cy="17" r="4.5" fill="#e0443a"/><path d="M30 12.5v9" stroke="#1d2b22" stroke-width=".8"/><circle cx="30" cy="12.5" r="2" fill="#1d2b22"/><circle cx="28" cy="17" r=".9" fill="#1d2b22"/><circle cx="32" cy="18" r=".9" fill="#1d2b22"/>'],['outra capivara','<g transform="translate(14 4) scale(.32)">'+CAPI.split('<svg viewBox="0 0 84 64" aria-hidden="true">')[1].split('</svg>')[0]+'</g>']]]
 ];
-const corpo=CAPI.split('<svg viewBox="0 0 84 64" aria-hidden="true">')[1].split('</svg>')[0];
-let esco=VEST.map(()=>0);
-const desenhaV=()=>{$('#capiV').innerHTML='<g transform="translate(3 0)">'+corpo+VEST.map((c,i)=>c[1][esco[i]][1]).join('')+'</g>';
- const it=VEST.map((c,i)=>esco[i]?c[1][esco[i]][0]:null).filter(Boolean);
- $('#lookNome').textContent=it.length?'Capivara '+['chique','fofa','estilosa','da moda','pronta pro rolê','de capa de revista'][it.length%6]:'Capivara ao natural';
- $('#vMandar').href=wa('Montei uma capivara: '+(it.length?it.join(', '):'ao natural')+'. Nota de 0 a 10?');
+const CAPI_TRAS='<ellipse cx="40" cy="60" rx="32" ry="3.5" fill="#00000022"/><rect x="15" y="48" width="9" height="12" rx="4" fill="#6b432a"/><rect x="50" y="48" width="9" height="12" rx="4" fill="#6b432a"/><path d="'+CORPO+'" fill="#9b6a45"/><path d="M14 46q20 8 44 0q-6 7-22 7t-22-7z" fill="#c99a72" opacity=".6"/><path d="M14 30q6-4 12-2M22 26q6-3 12-1M34 25q6-2 11 0M12 37q5-3 10-2" stroke="#6b432a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/><rect x="24" y="48" width="9" height="12" rx="4" fill="#7a4f32"/><rect x="59" y="47" width="9" height="12" rx="4" fill="#7a4f32"/>';
+const CAPI_CAB='<path d="M54 22q4-12 18-11q12 1 12 14q0 10-6 13q-8 4-18 1q-8-4-6-17z" fill="#a8754e"/><path d="M70 24q12-1 14 6q1 7-6 8q-8 0-10-6z" fill="#6b432a"/><ellipse cx="79" cy="28" rx="1.6" ry="1.1" fill="#2a1a10"/><path d="M74 35q3 2 6 0" stroke="#2a1a10" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="12" rx="4.5" ry="3.5" fill="#6b432a"/><ellipse cx="58" cy="12.5" rx="2.2" ry="1.6" fill="#c48a74"/><ellipse cx="66" cy="20" rx="2.8" ry="2.4" fill="#2a1a10"/><circle cx="67" cy="19" r=".9" fill="#fff"/><ellipse cx="65" cy="27" rx="3.5" ry="2" fill="#ff9e8a" opacity=".45"/>';
+const IX=n=>VEST.findIndex(c=>c[0]==n);
+const LOOKS=[
+ ['Bailarina do Lago dos Cisnes',{Fundo:'palco de balé',Roupa:'collant de balé',Saia:'tutu branco de cisne','Pés':'sapatilha de ponta','Cabeça':'tiara de bailarina','Pescoço':'nada','Bolsa':'nenhuma','Óculos':'nada'}],
+ ['Cisne Negro',{Fundo:'palco de balé',Roupa:'collant preto',Saia:'tutu preto de cisne negro','Pés':'sapatilha de ponta','Cabeça':'coque de bailarina','Pescoço':'choker','Bolsa':'nenhuma','Óculos':'nada'}],
+ ['Patricinha de Beverly Hills',{Fundo:'passarela',Roupa:'conjunto xadrez amarelo',Saia:'saia xadrez pregueada','Pés':'meia branca e mary jane','Cabeça':'nada','Pescoço':'nada','Bolsa':'bolsa baguete','Óculos':'nada'}],
+ ['Barbie cowgirl',{Fundo:'passarela',Roupa:'xadrez rosa',Saia:'nada','Pés':'botas de cowgirl rosa','Cabeça':'chapéu de cowgirl rosa','Pescoço':'lacinho','Bolsa':'bolsa de coração','Óculos':'coração'}],
+ ['Coquette',{Fundo:'quarto rosa',Roupa:'vestido rosa coquette',Saia:'nada','Pés':'meia branca e mary jane','Cabeça':'laço gigante','Pescoço':'colar de pérolas','Bolsa':'bolsa de pérolas','Óculos':'nada'}],
+ ['Parisiense',{Fundo:'campo',Roupa:'camiseta listrada',Saia:'saia jeans','Pés':'tênis branco','Cabeça':'boina','Pescoço':'lenço de seda','Bolsa':'ecobag','Óculos':'gatinho'}],
+ ['Rockstar',{Fundo:'palco de balé',Roupa:'jaqueta de couro',Saia:'saia de tule longa','Pés':'botas de cano alto','Cabeça':'nada','Pescoço':'choker','Bolsa':'nenhuma','Óculos':'de sol'}],
+ ['Y2K',{Fundo:'passarela',Roupa:'cropped rosa',Saia:'saia jeans','Pés':'all star preto','Cabeça':'fone de ouvido','Pescoço':'nada','Bolsa':'bolsa baguete','Óculos':'Y2K azul'}],
+ ['Dia de praia',{Fundo:'praia',Roupa:'vestido floral',Saia:'nada','Pés':'descalça','Cabeça':'chapéu de palha','Pescoço':'colar de flores','Bolsa':'ecobag','Óculos':'de sol'}],
+ ['Domingo em casa',{Fundo:'quarto rosa',Roupa:'moletom oversized',Saia:'nada','Pés':'pantufa fofinha','Cabeça':'nada','Pescoço':'nada','Bolsa':'nenhuma','Óculos':'redondo'}],
+ ['Noite de gala',{Fundo:'passarela',Roupa:'vestido de festa preto',Saia:'nada','Pés':'salto vermelho','Cabeça':'tiara de pérolas','Pescoço':'colar de pérolas','Bolsa':'bolsa de pérolas','Óculos':'nada'}]
+];
+let esco=VEST.map(c=>c[2]||0),lookAtual='';
+const desenhaV=()=>{const g=n=>VEST[IX(n)][1][esco[IX(n)]][1];
+ $('#capiV').innerHTML=DEFS+g('Fundo')+'<g transform="translate(4 0)">'+g('Companhia')+CAPI_TRAS+g('Pés')+g('Roupa')+g('Saia')+g('Bolsa')+g('Pescoço')+CAPI_CAB+g('Óculos')+g('Cabeça')+'</g>';
+ const it=VEST.slice(1).map((c,i)=>esco[i+1]?c[1][esco[i+1]][0]:null).filter(Boolean);
+ $('#lookNome').textContent=lookAtual||(it.length?'Capivara '+['chique','fofa','estilosa','da moda','pronta pro rolê','de capa de revista','fashion week'][it.length%7]:'Capivara ao natural');
+ $('#vMandar').href=wa('Montei uma capivara'+(lookAtual?' ('+lookAtual+')':'')+': '+(it.length?it.join(', '):'ao natural')+'. Nota de 0 a 10?');
  document.querySelectorAll('.cat').forEach((el,i)=>el.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j==esco[i])))};
+$('#looks').innerHTML=LOOKS.map((l,i)=>`<button data-l="${i}">${l[0]}</button>`).join('');
+$('#looks').onclick=e=>{const b=e.target.closest('button');if(!b)return;const[n,o]=LOOKS[b.dataset.l];VEST.forEach((c,i)=>{if(o[c[0]]!=null)esco[i]=c[1].findIndex(x=>x[0]==o[c[0]])});esco[IX('Companhia')]=0;lookAtual=n;desenhaV()};
 $('#cats').innerHTML=VEST.map((c,i)=>`<div class="cat"><b>${c[0]}</b><div class="ops">${c[1].map((o,j)=>`<button data-c="${i}" data-o="${j}">${o[0]}</button>`).join('')}</div></div>`).join('');
-$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;esco[b.dataset.c]=+b.dataset.o;desenhaV()};
-$('#vSorte').onclick=()=>{esco=VEST.map(c=>Math.floor(Math.random()*c[1].length));desenhaV()};
+$('#cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;esco[b.dataset.c]=+b.dataset.o;lookAtual='';desenhaV()};
+$('#vSorte').onclick=()=>{esco=VEST.map(c=>Math.floor(Math.random()*c[1].length));lookAtual='';desenhaV()};
+$('#vLimpa').onclick=()=>{esco=VEST.map(c=>c[2]?esco[0]:0);lookAtual='';desenhaV()};
 desenhaV();
 
 /* memória */
