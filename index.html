@@ -1,421 +1,504 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bom dia, Lara</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,400&family=Atkinson+Hyperlegible:wght@400;700&family=Courier+Prime&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito:wght@400;600;800&family=Caveat:wght@500;700&display=swap">
 <style>
-/* Layout: uma manhã no mato que vai clareando conforme ela desce a página. Céu fixo atrás (madrugada → manhã), conteúdo numa coluna estreita por cima, cada parada com uma coisinha pra tocar. */
-:root{
-  --noite:#16261d; --aurora:#d9c98a; --manha:#e7eed8; --folha:#8fb36a; --musgo:#3d6b2c; --mata:#21402a; --terra:#7a5a3a; --capim:#cdbf5a;
-  --texto:#1d2a1f; --suave:#4f5e4b; --papel:#f2f4e8; --papel2:#dfe6cf; --tinta-leve:#5e8452; --sol:#e9c45a; --grafite:#1d2a1f; --cinza:#5f6b57;
-  --f-display:"Fraunces", "Georgia", serif; --f-texto:"Atkinson Hyperlegible", "Verdana", sans-serif; --f-maquina:"Courier Prime", "Courier New", monospace;
-  --dia:0; color-scheme:light;
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--manha);color:var(--texto);font-family:var(--f-texto);font-size:17.5px;line-height:1.65;overflow-x:hidden}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
-p{margin:0 0 1em}
+/* VOICE: carinhoso e engraçado, de amigo pra amiga, de manhã cedo
+   IDEA: uma clareira no mato ao nascer do sol, com bilhetes, joguinhos e convites
+   PICTURE: sol subindo atrás dos morros, lago, capivara com uma tangerina na cabeça, libélula
+   COLOUR and TYPE: verde-mata, céu pêssego, amarelo-sol; Young Serif + Nunito + Caveat
+   LAYOUT: uma coluna pra celular; cena, bilhete, sargenta, poemas, momentos, joguinhos, coisas pra fazer, pote */
+:root{color-scheme:light;--mata:#24513d;--mata2:#356b50;--folha:#7fae74;--ceu:#ffe2c4;--sol:#ffb703;--ink:#1d2b22;--papel:#fffaf2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ceu);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(40px,11vw,64px)}h2{font-size:clamp(30px,7vw,42px)}
+.mao{font-family:Caveat,cursive;font-size:24px;line-height:1.3}
+.band{padding:clamp(36px,6vw,72px) max(5vw,18px)}
+.in{max-width:620px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:10px 20px;font-weight:800;background:var(--sol);color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--mata);outline-offset:3px}
+.btn2{background:transparent;color:inherit;border:2px solid currentColor}
+.linha{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.pill{display:inline-flex;align-items:center;min-height:44px;background:var(--mata);color:#fff;text-decoration:none;border-radius:99px;padding:10px 18px;font-weight:800}
+.ir{position:fixed;right:14px;bottom:14px;z-index:9;box-shadow:0 6px 18px #0004}
 
-/* céu que amanhece */
-.ceu{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(#f4e7b8, #e7eed8 55%, #cfdcb4)}
-.ceu .madrugada{position:absolute;inset:0;background:linear-gradient(#0f1c16, #1f3a2a 60%, #2c4a2e);opacity:calc(1 - var(--dia)*1.25)}
-.ceu .rosa{position:absolute;inset:0;background:radial-gradient(90% 50% at 50% 70%, rgba(233,196,90,.55), transparent 70%);opacity:calc(var(--dia)*1.6 - var(--dia)*var(--dia)*1.2)}
-.ceu .sol{position:absolute;left:50%;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(circle,#fff3c4 0 38%, #f2d27a 40%, rgba(242,210,122,0) 70%);
-  top:calc(78% - var(--dia)*62%);transition:top .2s linear}
-.ceu .estrelas{position:absolute;inset:0 0 40% 0;opacity:calc(1 - var(--dia)*2.4);
-  background-image:radial-gradient(1.4px 1.4px at 12% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 8%,#fff,transparent),radial-gradient(1.2px 1.2px at 62% 16%,#fff,transparent),radial-gradient(1px 1px at 80% 30%,#fff,transparent),radial-gradient(1.4px 1.4px at 46% 34%,#fff,transparent),radial-gradient(1px 1px at 90% 10%,#fff,transparent),radial-gradient(1px 1px at 20% 42%,#fff,transparent)}
-.ceu .morro{position:absolute;left:-10%;right:-10%;bottom:0;height:34%;background:var(--mata);border-radius:50% 50% 0 0/40% 40% 0 0;opacity:.92}
-.ceu .morro.b{height:24%;left:20%;right:-30%;background:var(--musgo);opacity:.85}
-.ceu .morro.c{height:16%;left:-30%;right:30%;background:#4f7f3a;opacity:.9}
+.hero{background:linear-gradient(#ffd3ae,var(--ceu) 60%);padding:max(5vw,18px) max(5vw,18px) 0;text-align:center}
+.hero p{max-width:32ch;margin:0 auto 10px}
+.cena{display:block;width:100%;max-width:620px;margin:8px auto 0;height:auto}
+.sol{animation:nasce 6s ease-out both}
+@keyframes nasce{from{transform:translateY(60px)}to{transform:none}}
+.voa{animation:voa 7s ease-in-out infinite}
+@keyframes voa{50%{transform:translate(40px,-18px)}}
+.balanca{transform-origin:bottom;animation:bal 4s ease-in-out infinite}
+@keyframes bal{50%{transform:rotate(4deg)}}
 
-main{position:relative;z-index:1}
-.parada{min-height:auto;padding-block:72px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-.folha-papel{max-width:560px;margin:0 auto;background:color-mix(in srgb, var(--papel) 94%, transparent);border-radius:3px 18px 3px 18px;padding:28px 22px 24px;box-shadow:0 20px 40px -24px rgba(20,40,20,.55)}
-.etq{font-family:var(--f-maquina);font-size:13.5px;color:var(--musgo);letter-spacing:.05em;display:block;margin-bottom:6px}
-h2{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,8.5vw,44px);line-height:1.02;color:var(--mata);margin:0 0 18px;letter-spacing:-.01em;text-wrap:balance}
-h2 i{font-weight:400;color:var(--musgo)}
-.leve{color:var(--suave)}
-.nota-mao{font-family:var(--f-maquina);font-size:14px;color:var(--suave);margin-top:10px}
-.btn{min-height:50px;padding:0 22px;border-radius:999px;border:2px solid var(--mata);background:var(--mata);color:var(--papel);font-family:var(--f-texto);font-weight:700;font-size:16px}
-.btn.sol{background:var(--sol);border-color:var(--sol);color:var(--mata)}
-.btn.claro{background:transparent;color:var(--mata)}
+.verde{background:var(--mata);color:#f3efe2}
+.bilhete{background:var(--papel);color:var(--ink);border-radius:6px 22px 8px 18px;padding:26px 24px;box-shadow:0 14px 0 -6px #00000022;transform:rotate(-1deg)}
+.bilhete .mao{font-size:28px;margin:0 0 12px}
+.dica{font-size:14px;opacity:.75;margin:0}
 
-/* abertura */
-#janela{min-height:100svh;display:flex;align-items:center}
-.abre{max-width:560px;margin:0 auto;width:100%}
-.abre .hora{font-family:var(--f-maquina);font-size:15px;color:#e8eedb;opacity:calc(1 - var(--dia)*.6)}
-.abre h1{font-family:var(--f-display);font-weight:800;font-size:clamp(56px,18vw,104px);line-height:.92;margin:10px 0 18px;letter-spacing:-.03em;
-  color:color-mix(in srgb, #f2f4e8 calc(100% - var(--dia)*100%), #21402a)}
-.abre h1 i{font-weight:400}
-.abre p{color:color-mix(in srgb, #dfe6cf calc(100% - var(--dia)*100%), #3d4a3a);max-width:24em}
+.capita{background:#e9e4d4}
+.oficio{background:#fffdf6;border:2px solid var(--ink);border-radius:4px;padding:22px 20px;box-shadow:6px 6px 0 var(--mata)}
+.oficio h3{font-family:"Young Serif",serif;font-weight:400;font-size:24px;margin:0 0 4px}
+.oficio .sub{font-size:14px;opacity:.7;margin:0 0 16px}
+.ordem{font-family:"Courier New",monospace;font-size:18px;font-weight:700;min-height:4.5em;margin:0}
+.sussurro{font-family:Caveat,cursive;font-size:24px;color:#b4463a;margin:10px 0 0;min-height:1.3em;transition:opacity .4s}
+.carimbo{display:inline-block;border:3px solid #b4463a;color:#b4463a;padding:0 8px;transform:rotate(-8deg);font:800 15px Nunito,sans-serif;margin-left:8px;vertical-align:middle}
 
-/* contador de manhãs */
-.manhas{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 14px}
-.manhas .n{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1;color:var(--musgo);font-variant-numeric:tabular-nums}
-.manhas .u{font-family:var(--f-maquina);font-size:14px;color:var(--suave)}
-.trilha-dias{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 16px}
-.trilha-dias i{width:7px;height:7px;border-radius:2px;background:var(--folha);opacity:.55}
-.trilha-dias i.hoje{background:var(--sol);opacity:1;transform:scale(1.4)}
+.poemas{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px}
+.poema{flex:0 0 min(86%,420px);scroll-snap-align:center;background:var(--papel);border-radius:18px;padding:24px 22px;border:2px solid #e9d8c0}
+.poema h3{font-family:"Young Serif",serif;font-weight:400;font-size:22px;margin:0 0 10px;color:var(--mata)}
+.poema p{font-family:Caveat,cursive;font-size:25px;line-height:1.3;margin:0;white-space:pre-line}
 
-/* pote de bilhetes */
-.pote{display:flex;flex-direction:column;align-items:center;gap:14px;margin:10px 0 6px}
-#pote{width:150px;height:170px;border:none;background:none;padding:0;position:relative}
-#pote svg{width:100%;height:100%}
-#pote.chacoalha svg{animation:chacoalha .5s ease}
-@keyframes chacoalha{25%{transform:rotate(-7deg)}50%{transform:rotate(6deg)}75%{transform:rotate(-3deg)}}
-.bilhete{background:#fffbe9;border:1.5px solid var(--terra);padding:16px 16px 14px;max-width:340px;width:100%;transform:rotate(-1.5deg);font-size:17px;min-height:96px;box-shadow:0 10px 18px -12px rgba(60,40,20,.6)}
-.bilhete.novo{animation:sai .5s ease}
-@keyframes sai{from{opacity:0;transform:translateY(-30px) rotate(6deg) scale(.8)}}
-.bilhete small{display:block;font-family:var(--f-maquina);color:var(--terra);font-size:12px;margin-top:8px}
+.momentos{list-style:none;margin:0;padding:0 0 0 22px;border-left:3px dotted var(--folha)}
+.momentos li{position:relative;margin:0 0 26px}
+.momentos li::before{content:"";position:absolute;left:-33px;top:6px;width:18px;height:18px;border-radius:50% 0;background:var(--folha);transform:rotate(45deg)}
+.momentos b{display:block;font-family:"Young Serif",serif;font-weight:400;font-size:21px;color:#ffd98a}
 
-/* lista que não cobra */
-.lista{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
-.lista label{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 12px;border:1.5px dashed var(--musgo);border-radius:10px;cursor:pointer;background:rgba(255,255,255,.35)}
-.lista input{width:24px;height:24px;accent-color:var(--musgo);flex:none}
-.lista input:checked + span{text-decoration:line-through;text-decoration-color:var(--capim);text-decoration-thickness:3px;color:var(--suave)}
-.lista .resposta{font-family:var(--f-maquina);font-size:13px;color:var(--musgo);margin-left:auto;white-space:nowrap}
+.jogo{background:var(--papel);border-radius:22px;padding:20px;margin:0 0 26px;border:2px solid #e9d8c0}
+.jogo h3{font-family:"Young Serif",serif;font-weight:400;font-size:24px;margin:0 0 4px;color:var(--mata)}
+.jogo>p{margin:0 0 14px}
+.campo{position:relative;height:340px;border-radius:16px;overflow:hidden;background:linear-gradient(#cfe8c4,#9fcb8b);touch-action:none;user-select:none}
+.campo .capi{position:absolute;z-index:2;display:block;bottom:8px;width:84px;height:64px;transform:translateX(-50%)}
+.tang{position:absolute;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcf6b,#f08a1c);box-shadow:inset -3px -3px 0 #d5700f}
+.tang::after{content:"";position:absolute;top:-5px;left:10px;width:9px;height:6px;background:#4f8a3e;border-radius:0 8px}
+.placar{position:absolute;top:10px;left:12px;font-weight:800;background:#ffffffcc;border-radius:99px;padding:4px 12px}
+.aviso{position:absolute;inset:auto 12px 84px;background:var(--papel);border-radius:14px;padding:12px 14px;text-align:center;font-family:Caveat,cursive;font-size:24px;line-height:1.2;box-shadow:0 6px 20px #0002;transition:.4s}
+.aviso[hidden]{display:block;opacity:0;transform:translateY(10px);pointer-events:none}
+.capa{position:absolute;inset:0;display:grid;place-items:center;background:#24513dcc;color:#fff;text-align:center;padding:20px}
+.capa[hidden]{display:none}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.carta{aspect-ratio:3/4;border-radius:12px;padding:0;background:var(--mata2);position:relative;transition:transform .35s}
+.carta svg{position:absolute;inset:12%;width:76%;height:76%;opacity:0;transition:opacity .2s .1s}
+.carta.virada,.carta.par{background:#fff3df;transform:rotateY(180deg)}
+.carta.virada svg,.carta.par svg{opacity:1;transform:scaleX(-1)}
+.carta.par{box-shadow:0 0 0 3px var(--sol)}
+.carta::before{content:"";position:absolute;inset:30%;border-radius:50% 0;background:#ffffff26;transform:rotate(45deg)}
+.carta.virada::before,.carta.par::before{display:none}
+.fim{font-family:Caveat,cursive;font-size:24px;line-height:1.3;margin:14px 0 0;color:var(--mata);min-height:1.3em}
 
-/* campinho */
-.ficha-campo{border-top:2px solid var(--musgo);padding-top:12px;min-height:130px}
-.ficha-campo .lat{font-family:var(--f-maquina);font-size:13px;color:var(--musgo)}
-.ficha-campo h3{font-family:var(--f-display);font-weight:800;font-size:24px;color:var(--mata);margin:0 0 4px}
-.dica{font-family:var(--f-maquina);font-size:13px;color:var(--suave)}
-/* campo vivo */
-.campo-vivo{position:relative;height:380px;margin:18px 0 10px;border:2px solid var(--musgo);overflow:hidden;touch-action:manipulation;cursor:pointer;
-  background:linear-gradient(#e3e9cf 0 20%, #c9d9a8 20% 64%, #a9c4bf 64% 100%)}
-.campo-vivo .agua{position:absolute;left:0;right:0;top:64%;height:3px;background:var(--tinta-leve);opacity:.5}
-.campo-vivo .grama{position:absolute;left:0;right:0;top:20%;height:10px;background:repeating-linear-gradient(90deg,transparent 0 6px,var(--musgo) 6px 7px);opacity:.35}
-.vivo{position:absolute;left:0;top:0;width:var(--t,60px);height:var(--t,60px);border:none;background:none;padding:0;margin:0;will-change:transform;border-radius:40%}
-.vivo .vira{display:block;width:100%;height:100%;transition:transform .2s}
-.vivo.esq .vira{transform:scaleX(-1)}
-.vivo svg{width:100%;height:100%;overflow:visible;pointer-events:none;display:block}
-.vivo.pulo svg{animation:pulo .6s ease}
-@keyframes pulo{35%{transform:translateY(-18px) scale(1.12)}70%{transform:translateY(2px) scale(.96)}}
-.vivo.anda svg{animation:passo .5s ease-in-out infinite alternate}
-@keyframes passo{to{transform:translateY(-2px) rotate(2deg)}}
-.vivo .asas{animation:bate .12s linear infinite alternate}
-@keyframes bate{to{opacity:.35}}
-.balaozinho{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);font-family:var(--f-maquina);font-size:13px;background:var(--papel);border:1.5px solid var(--grafite);padding:1px 6px;white-space:nowrap;pointer-events:none;animation:flutua 1.4s ease forwards}
-@keyframes flutua{0%{opacity:0;transform:translate(-50%,6px)}15%,70%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
-.marca-toque{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:2px solid var(--sol);border-radius:50%;pointer-events:none;animation:anel 1s ease-out forwards}
-@keyframes anel{to{transform:scale(2.4);opacity:0}}
-.laranja{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#f08a24;pointer-events:none;transition:opacity .4s}
-.campo-botoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.campo-botoes button{min-height:44px;padding:0 14px;border:2px solid var(--musgo);background:var(--papel);color:var(--musgo);font-family:var(--f-maquina);font-size:14px}
-.contagem{font-family:var(--f-maquina);font-size:13px;color:var(--cinza);align-self:center}
+.juntos{background:linear-gradient(#1c3a40,#2c5652);color:#eef6ef}
+.juntos h2{color:#fff}
+.estou{font-family:Caveat,cursive;font-size:28px;line-height:1.3;margin:0 0 20px}
+.dicas{display:grid;gap:12px;margin:0 0 28px}
+.dicas details{background:#ffffff14;border-radius:16px;padding:14px 16px}
+.dicas summary{font-weight:800;cursor:pointer;min-height:28px}
+.dicas p{margin:8px 0 0}
+.jogo.esc{background:#ffffff12;border-color:#ffffff22}
+.jogo.esc h3{color:#ffd98a}
+.noite{position:relative;height:320px;border-radius:16px;background:radial-gradient(circle at 50% 120%,#3d6b4f,#10232a 70%);overflow:hidden}
+.vaga{position:absolute;width:44px;height:44px;padding:0;border-radius:50%;background:radial-gradient(circle,#fff6a8 0 18%,#ffe06688 35%,transparent 70%);animation:pisca 2.6s ease-in-out infinite}
+.vaga.ok{animation:none;background:radial-gradient(circle,#fff 0 14%,#ffd16655 40%,transparent 70%);opacity:.45}
+@keyframes pisca{50%{transform:translateY(-10px);opacity:.55}}
+.pens{min-height:3.2em;font-family:Caveat,cursive;font-size:25px;line-height:1.25;margin:14px 0 0;color:#ffeab0}
 
-
-
-/* final */
-.fim h2{font-size:clamp(40px,12vw,64px)}
-.assina{font-family:var(--f-maquina);color:var(--mata);margin-top:26px;font-size:15px}
-footer{position:relative;z-index:1;text-align:center;font-family:var(--f-maquina);font-size:12px;color:#e8eedb;padding-block:24px 34px;padding-left:16px;padding-right:16px}
-
-@media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
+.pote{display:grid;justify-items:center;text-align:center;gap:14px}
+.pote svg{width:150px}
+.papelzinho{background:var(--papel);color:var(--ink);font-family:Caveat,cursive;font-size:27px;line-height:1.25;padding:18px 22px;border-radius:4px 16px 4px 14px;max-width:420px;transform:rotate(1deg);min-height:3em;display:grid;place-items:center}
+footer{text-align:center;padding:40px 18px 90px;background:var(--mata);color:#f3efe2}
+footer .mao{font-size:30px}
+.mar{display:grid;place-items:center;height:280px;border-radius:16px;background:linear-gradient(#bfe3ee,#3e7790);position:relative;overflow:hidden}
+.bolha{width:110px;height:110px;border-radius:50%;background:#ffffff40;display:grid;place-items:center;transition:transform 4s ease-in-out}
+.bolha.cheia{transform:scale(1.8)}.bolha.solta{transition-duration:6s}
+.bolha svg{width:76px}
+.respira{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:20px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <linearGradient id="gCapi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8835a"/><stop offset="1" stop-color="#7a4f32"/></linearGradient>
+ <linearGradient id="gBal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fa3c6"/><stop offset="1" stop-color="#3e6f91"/></linearGradient>
+ <radialGradient id="gGato" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#f6c27f"/><stop offset="1" stop-color="#d68a3e"/></radialGradient>
+ <radialGradient id="gCoe" cx=".45" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2d6c8"/></radialGradient>
+ <radialGradient id="gJoa" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff7a68"/><stop offset="1" stop-color="#c22e26"/></radialGradient>
+ <linearGradient id="gAsa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6fbff" stop-opacity=".95"/><stop offset=".6" stop-color="#a6dcec" stop-opacity=".7"/><stop offset="1" stop-color="#c9b8f0" stop-opacity=".7"/></linearGradient>
+ <linearGradient id="gLib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#36b3a8"/><stop offset="1" stop-color="#1f6f8b"/></linearGradient>
+</defs>
+<symbol id="capi" viewBox="0 0 84 64">
+ <ellipse cx="40" cy="60" rx="32" ry="3.5" fill="#00000022"/>
+ <rect x="15" y="48" width="9" height="12" rx="4" fill="#6b432a"/><rect x="50" y="48" width="9" height="12" rx="4" fill="#6b432a"/>
+ <path d="M6 40q0-20 30-21q20 0 30 6q4 4 2 14q-2 14-30 15q-32 0-32-14z" fill="#9b6a45"/>
+ <path d="M14 46q20 8 44 0q-6 7-22 7t-22-7z" fill="#c99a72" opacity=".6"/>
+ <path d="M14 30q6-4 12-2M22 26q6-3 12-1M34 25q6-2 11 0M12 37q5-3 10-2" stroke="#6b432a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>
+ <rect x="24" y="48" width="9" height="12" rx="4" fill="#7a4f32"/><rect x="59" y="47" width="9" height="12" rx="4" fill="#7a4f32"/>
+ <path d="M54 22q4-12 18-11q12 1 12 14q0 10-6 13q-8 4-18 1q-8-4-6-17z" fill="#9b6a45"/>
+ <path d="M70 24q12-1 14 6q1 7-6 8q-8 0-10-6z" fill="#6b432a"/>
+ <ellipse cx="79" cy="28" rx="1.6" ry="1.1" fill="#2a1a10"/>
+ <path d="M74 35q3 2 6 0" stroke="#2a1a10" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="58" cy="12" rx="4.5" ry="3.5" fill="#6b432a"/><ellipse cx="58" cy="12.5" rx="2.2" ry="1.6" fill="#c48a74"/>
+ <ellipse cx="66" cy="20" rx="2.8" ry="2.4" fill="#2a1a10"/><circle cx="67" cy="19" r=".9" fill="#fff"/>
+ <ellipse cx="65" cy="27" rx="3.5" ry="2" fill="#ff9e8a" opacity=".45"/>
+</symbol>
+<symbol id="baleia" viewBox="0 0 64 64">
+ <path d="M31 14q-1-7-5-9M31 14q1-7 6-8M31 14v-6" stroke="#9fd6ea" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <path d="M4 36q2-20 28-20q18 0 22 14l8-12q2 10-4 18q-6 12-26 12q-20 0-28-12z" fill="url(#gBal)"/>
+ <path d="M8 40q12 10 30 8q10-1 14-6q-10 10-24 10t-20-12z" fill="#e7f4f8"/>
+ <path d="M14 44h2M20 46h2M26 47h2M32 47h2M38 46h2" stroke="#9cc3d3" stroke-width="1.2"/>
+ <path d="M22 40q6 6 12 2q-6-2-12-2z" fill="#3e6f91"/>
+ <circle cx="18" cy="31" r="2.8" fill="#16283a"/><circle cx="19" cy="30" r=".9" fill="#fff"/>
+ <ellipse cx="14" cy="36" rx="3" ry="1.6" fill="#ff9e8a" opacity=".5"/>
+ <path d="M10 33q4 3 8 1" stroke="#16283a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="gato" viewBox="0 0 64 64">
+ <path d="M10 26l3-20 13 11M54 26l-3-20-13 11" fill="#d68a3e"/>
+ <path d="M14 22l1.5-10 6 6M50 22l-1.5-10-6 6" fill="#f3b3a6"/>
+ <ellipse cx="32" cy="38" rx="24" ry="21" fill="url(#gGato)"/>
+ <path d="M32 18v7M26 19l2 6M38 19l-2 6" stroke="#b8692a" stroke-width="2.2" stroke-linecap="round"/>
+ <ellipse cx="32" cy="47" rx="11" ry="8" fill="#fff1df"/>
+ <ellipse cx="23" cy="36" rx="4" ry="4.8" fill="#2c3b1f"/><ellipse cx="41" cy="36" rx="4" ry="4.8" fill="#2c3b1f"/>
+ <ellipse cx="23" cy="36" rx="1.4" ry="3.6" fill="#0d140a"/><ellipse cx="41" cy="36" rx="1.4" ry="3.6" fill="#0d140a"/>
+ <circle cx="24.5" cy="34" r="1.3" fill="#fff"/><circle cx="42.5" cy="34" r="1.3" fill="#fff"/>
+ <path d="M30 43h4l-2 2.4z" fill="#e8838f"/>
+ <path d="M32 45.5q-2 3-5 2M32 45.5q2 3 5 2" stroke="#7a4420" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+ <path d="M6 42l14 1M6 47l14-1M58 42l-14 1M58 47l-14-1" stroke="#7a4420" stroke-width=".9" opacity=".7"/>
+ <ellipse cx="17" cy="43" rx="3.4" ry="2" fill="#ff8f86" opacity=".4"/><ellipse cx="47" cy="43" rx="3.4" ry="2" fill="#ff8f86" opacity=".4"/>
+</symbol>
+<symbol id="coelho" viewBox="0 0 64 64">
+ <path d="M18 30q-8-16-2-28q8 2 10 26z" fill="url(#gCoe)"/><path d="M46 30q8-16 2-28q-8 2-10 26z" fill="url(#gCoe)"/>
+ <path d="M19 26q-5-12-1-20q4 2 5 20z" fill="#f6b8c3"/><path d="M45 26q5-12 1-20q-4 2-5 20z" fill="#f6b8c3"/>
+ <ellipse cx="32" cy="42" rx="21" ry="19" fill="url(#gCoe)"/>
+ <ellipse cx="24" cy="40" rx="3.2" ry="3.8" fill="#3a2418"/><ellipse cx="40" cy="40" rx="3.2" ry="3.8" fill="#3a2418"/>
+ <circle cx="25.2" cy="38.6" r="1.1" fill="#fff"/><circle cx="41.2" cy="38.6" r="1.1" fill="#fff"/>
+ <path d="M30 46.5q2 2 4 0q-2-1.5-4 0z" fill="#e48e9c"/>
+ <path d="M32 48v3M32 51q-3 2-5 0M32 51q3 2 5 0" stroke="#a07a6a" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+ <rect x="30" y="52" width="4" height="4" rx="1" fill="#fff" stroke="#e2d6c8" stroke-width=".6"/>
+ <ellipse cx="18" cy="47" rx="3.6" ry="2.2" fill="#ffa3b0" opacity=".45"/><ellipse cx="46" cy="47" rx="3.6" ry="2.2" fill="#ffa3b0" opacity=".45"/>
+</symbol>
+<symbol id="libelula" viewBox="0 0 64 64">
+ <path d="M30 20Q14 4 3 12q2 10 27 10z" fill="url(#gAsa)" stroke="#8cc6d8" stroke-width=".6"/>
+ <path d="M34 20Q50 4 61 12q-2 10-27 10z" fill="url(#gAsa)" stroke="#8cc6d8" stroke-width=".6"/>
+ <path d="M30 25Q14 30 6 38q12 4 24-10z" fill="url(#gAsa)" stroke="#8cc6d8" stroke-width=".6"/>
+ <path d="M34 25Q50 30 58 38q-12 4-24-10z" fill="url(#gAsa)" stroke="#8cc6d8" stroke-width=".6"/>
+ <path d="M8 13q10 2 20 6M56 13q-10 2-20 6M10 36q10-6 19-9M54 36q-10-6-19-9" stroke="#8cc6d8" stroke-width=".5" fill="none"/>
+ <path d="M32 24q-3 18 0 38q3-20 0-38z" fill="url(#gLib)"/>
+ <path d="M30.5 32h3M30.5 38h3M30.6 44h2.8M30.8 50h2.4M31 56h2" stroke="#16485a" stroke-width=".8"/>
+ <ellipse cx="32" cy="21" rx="4" ry="5" fill="url(#gLib)"/>
+ <circle cx="28.5" cy="15" r="3.6" fill="#1f6f8b"/><circle cx="35.5" cy="15" r="3.6" fill="#1f6f8b"/>
+ <circle cx="29.5" cy="14" r="1.2" fill="#d8fbff"/><circle cx="36.5" cy="14" r="1.2" fill="#d8fbff"/>
+</symbol>
+<symbol id="joaninha" viewBox="0 0 64 64">
+ <path d="M24 10q-4-6-8-6M40 10q4-6 8-6" stroke="#1d2b22" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="16" cy="4" r="2" fill="#1d2b22"/><circle cx="48" cy="4" r="2" fill="#1d2b22"/>
+ <path d="M12 30l-7-3M12 40l-8 2M14 50l-6 6M52 30l7-3M52 40l8 2M50 50l6 6" stroke="#1d2b22" stroke-width="2" stroke-linecap="round"/>
+ <ellipse cx="32" cy="17" rx="12" ry="9" fill="#1d2b22"/>
+ <circle cx="27" cy="16" r="2.6" fill="#fff"/><circle cx="37" cy="16" r="2.6" fill="#fff"/><circle cx="27.6" cy="16.4" r="1.3" fill="#1d2b22"/><circle cx="37.6" cy="16.4" r="1.3" fill="#1d2b22"/>
+ <path d="M29 21q3 2 6 0" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/>
+ <circle cx="32" cy="39" r="22" fill="url(#gJoa)"/>
+ <path d="M32 18v43" stroke="#1d2b22" stroke-width="2"/>
+ <circle cx="21" cy="31" r="4.4" fill="#1d2b22"/><circle cx="43" cy="31" r="4.4" fill="#1d2b22"/><circle cx="19" cy="45" r="3.8" fill="#1d2b22"/><circle cx="45" cy="45" r="3.8" fill="#1d2b22"/><circle cx="26" cy="54" r="2.8" fill="#1d2b22"/><circle cx="38" cy="54" r="2.8" fill="#1d2b22"/>
+ <ellipse cx="22" cy="24" rx="5" ry="2.4" fill="#fff" opacity=".45" transform="rotate(-30 22 24)"/>
+</symbol>
+</svg>
 
-<div class="ceu" aria-hidden="true"><div class="madrugada"></div><div class="estrelas"></div><div class="rosa"></div><div class="sol"></div><div class="morro"></div><div class="morro b"></div><div class="morro c"></div></div>
+<header class="hero">
+ <p class="mao" id="saud">bom dia,</p>
+ <h1>Lara</h1>
+ <p class="mao" style="margin-top:-8px">(ou soninho, ou bocó, depende do dia)</p>
+ <p>Fiz esse lugar pensando em você. Tem bicho, tem poema, tem joguinho e tem um monte de coisa que eu acho de você e nunca falei direito.</p>
+ <svg class="cena" viewBox="0 0 400 260" role="img" aria-label="O sol nascendo atrás dos morros, um lago, uma capivara com uma tangerina na cabeça e uma libélula voando">
+  <defs><radialGradient id="g" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#ffd166"/><stop offset="1" stop-color="#ffb70300"/></radialGradient></defs>
+  <g class="sol"><circle cx="200" cy="130" r="90" fill="url(#g)"/><circle cx="200" cy="130" r="38" fill="#ffc94a"/></g>
+  <path d="M0 150q70-50 140-20t130-10 130 10v130H0z" fill="#7fae74"/>
+  <path d="M0 175q90-30 190 0t210-10v95H0z" fill="#4f8a62"/>
+  <ellipse cx="250" cy="220" rx="120" ry="22" fill="#8cc4dc"/><ellipse cx="250" cy="214" rx="90" ry="8" fill="#bfe3ee" opacity=".7"/>
+  <path d="M0 205q60-12 120 0v55H0z" fill="#356b50"/>
+  <use href="#capi" x="22" y="168" width="98" height="75"/>
+  <circle cx="90" cy="172" r="9" fill="#f39a26"/><circle cx="87" cy="169" r="3" fill="#ffd08a"/><path d="M90 163q4-6 9-5q-3 5-9 5z" fill="#4f8a3e"/>
+  <g class="voa"><use href="#libelula" x="280" y="80" width="40" height="40"/></g>
+  <g fill="#24513d"><path class="balanca" d="M140 260q-2-30 4-44q-1 24 2 44z"/><path class="balanca" d="M380 260q-3-26 2-40q1 20 3 40z"/><path class="balanca" d="M160 260q4-24 12-32q-6 16-6 32z"/></g>
+ </svg>
+</header>
 
-<main>
-  <section id="janela" class="parada" aria-label="Bom dia">
-    <div class="abre">
-      <span class="hora" id="hora"></span>
-      <h1>Bom dia, <i>Lara</i>.</h1>
-      <p id="txt-abre"></p>
-      <button class="btn sol" id="abrir-janela">abrir a janela</button>
-    </div>
-  </section>
+<section class="band verde">
+ <div class="in">
+  <div class="bilhete">
+   <p class="mao">bilhete de hoje</p>
+   <p id="bTxt"></p>
+   <div class="linha"><button id="bOutro">outro bilhete</button><span class="dica" id="bNum"></span></div>
+  </div>
+ </div>
+</section>
 
-  <section class="parada" id="cedo" aria-labelledby="t-cedo"><div class="folha-papel">
-    <span class="etq">antes do resto do dia</span>
-    <h2 id="t-cedo">Um pedaço da manhã <i>que não pede nada</i></h2>
-    <div id="txt-cedo"></div>
-  </div></section>
+<section class="band capita">
+ <div class="in">
+  <h2>Comunicado oficial</h2>
+  <p>Tem uma versão sua que aparece do nada: séria, de braços cruzados, dando ordem igual sargenta de quartel. Essa é a Maria Eduarda. Ela deixou umas ordens. </p>
+  <div class="oficio">
+   <h3>Sargenta Maria Eduarda <span class="carimbo">OFICIAL</span></h3>
+   <p class="sub">Ordem do dia nº <span id="oNum">1</span>. Recruta não discute.</p>
+   <p class="ordem" id="ordem"></p>
+   <div class="linha"><button id="oProx">próxima ordem</button></div>
+  </div>
+ </div>
+</section>
 
-  <section class="parada" id="ano" aria-labelledby="t-ano"><div class="folha-papel">
-    <span class="etq">fazendo as contas</span>
-    <h2 id="t-ano">Mais de <i>um ano</i></h2>
-    <div class="manhas"><span class="n" id="n-manhas">365</span><span class="u">manhãs, no mínimo,<br>desde que a gente começou a conversar</span></div>
-    <div class="trilha-dias" id="trilha-dias" aria-hidden="true"></div>
-    <button class="btn claro" id="contar-hoje">contar a de hoje</button>
-    <div id="txt-ano" style="margin-top:18px"></div>
-  </div></section>
+<section class="band">
+ <div class="in">
+  <h2>Uns poemas pra você</h2>
+  <p class="dica">Arrasta pro lado. Sim, eu escrevi poema. Não comenta.</p>
+  <div class="poemas" id="poemas"></div>
+ </div>
+</section>
 
-  <section class="parada" id="campinho" aria-labelledby="t-campo"><div class="folha-papel">
-    <span class="etq">enquanto isso, no mato</span>
-    <h2 id="t-campo">O campinho <i>acordando</i></h2>
-    <p id="txt-campo"></p>
-    <p class="dica" id="dica-campo"></p>
-    <div class="campo-vivo" id="campo" aria-label="Campinho com bichos. Toque em um bicho ou no chão."><span class="grama" aria-hidden="true"></span><span class="agua" aria-hidden="true"></span></div>
-    <div class="campo-botoes" id="campo-botoes"></div>
-    <div class="ficha-campo" id="ficha-campo" aria-live="polite"><p class="dica">toca em alguém. a capivara já acordou.</p></div>
-  </div></section>
+<section class="band verde">
+ <div class="in">
+  <h2>A gente nos momentos que importam</h2>
+  <p>Não precisa estar perto pra estar presente. Teve muita coisa que a gente viveu junto, cada um do seu lado da tela.</p>
+  <ul class="momentos" id="momentos"></ul>
+ </div>
+</section>
 
-  <section class="parada" id="pote-sec" aria-labelledby="t-pote"><div class="folha-papel">
-    <span class="etq">pra levar no bolso</span>
-    <h2 id="t-pote">Um pote de <i>bilhetinhos</i></h2>
-    <p>Um por dia, se quiser. Ou todos agora. Ninguém está contando.</p>
-    <div class="pote">
-      <button id="pote" aria-label="Tirar um bilhete do pote">
-        <svg viewBox="0 0 150 170" aria-hidden="true"><rect x="40" y="8" width="70" height="20" rx="4" fill="#7a5a3a"/><path d="M34 30 H116 C126 30 130 40 130 52 V146 C130 158 122 164 110 164 H40 C28 164 20 158 20 146 V52 C20 40 24 30 34 30Z" fill="rgba(223,230,207,.6)" stroke="#21402a" stroke-width="3"/>
-          <g id="papeis"><rect x="40" y="120" width="30" height="18" rx="2" fill="#fffbe9" stroke="#7a5a3a" transform="rotate(-12 55 129)"/><rect x="70" y="126" width="30" height="18" rx="2" fill="#f4e7b8" stroke="#7a5a3a" transform="rotate(10 85 135)"/><rect x="54" y="100" width="30" height="18" rx="2" fill="#dfe6cf" stroke="#7a5a3a" transform="rotate(4 69 109)"/><rect x="84" y="104" width="26" height="16" rx="2" fill="#fffbe9" stroke="#7a5a3a" transform="rotate(-20 97 112)"/><rect x="34" y="96" width="24" height="16" rx="2" fill="#f4e7b8" stroke="#7a5a3a" transform="rotate(18 46 104)"/></g></svg>
-      </button>
-      <div class="bilhete" id="bilhete" aria-live="polite"><span class="leve">toca no pote.</span></div>
-    </div>
-  </div></section>
+<section class="band">
+ <div class="in">
+  <h2>Joguinhos do mato</h2>
+  <p>Feitos com as coisas que você gosta. Não dá pra perder em nenhum, nem sendo bocó. Testei.</p>
 
-  <section class="parada" id="lista-sec" aria-labelledby="t-lista"><div class="folha-papel">
-    <span class="etq">uma lista que não cobra nada</span>
-    <h2 id="t-lista">Pra hoje, <i>se der</i></h2>
-    <ul class="lista" id="lista"></ul>
-    <p class="nota-mao" id="lista-nota"></p>
-  </div></section>
+  <div class="jogo">
+   <h3>Capivara e as tangerinas</h3>
+   <p>Arrasta a capivara pra pegar as tangerinas. A cada cinco ela te conta uma coisa. Ela é lenta igual você acordando, então paciência.</p>
+   <div class="campo" id="campo">
+    <span class="placar" id="placar">0 tangerinas</span>
+    <svg class="capi" id="capi" width="84" height="64" viewBox="0 0 84 64" aria-hidden="true"><use href="#capi" x="0" y="0" width="84" height="64"/></svg>
+    <div class="aviso" id="aviso" hidden></div>
+    <div class="capa" id="capaCapi"><div><p class="mao" style="font-size:28px">a capivara tá com fome</p><button id="iniCapi">começar</button></div></div>
+   </div>
+  </div>
 
-  <section class="parada" id="vida" aria-labelledby="t-vida"><div class="folha-papel">
-    <span class="etq">sobre a vida, rapidinho</span>
-    <h2 id="t-vida">Coisas que eu <i>queria te dizer</i> num dia comum</h2>
-    <div id="txt-vida"></div>
-  </div></section>
+  <div class="jogo">
+   <h3>Memória dos bichinhos</h3>
+   <p>Acha os pares: capivara, baleia, gato, coelho, libélula e joaninha.</p>
+   <div class="grade" id="grade"></div>
+   <p class="fim" id="memFim"></p>
+   <button class="btn2" id="memDe">embaralhar de novo</button>
+  </div>
 
-  <section class="parada fim" id="fim" aria-labelledby="t-fim"><div class="folha-papel">
-    <span class="etq">pronto</span>
-    <h2 id="t-fim">Bom dia. <i>Só isso.</i></h2>
-    <div id="txt-fim"></div>
-    <p class="assina" id="assina"></p>
-    <button class="btn claro" id="de-novo">ver o sol nascer de novo</button>
-  </div></section>
-</main>
-<footer>feito pra ser aberto de manhã · nada aqui é salvo nem enviado</footer>
+  <div class="jogo">
+   <h3>Isso ou aquilo</h3>
+   <p>Escolhe rápido, sem pensar muito. No final sai o seu resultado pra me mandar, e eu te mando o meu.</p>
+   <div id="io"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band juntos" id="juntos">
+ <div class="in">
+  <h2>Pra ficar de boa</h2>
+  <p class="estou">Pra quando a cabeça tiver acelerada, ou só cheia demais. Não precisa fazer tudo. Abre o que fizer sentido hoje.</p>
+  <div class="dicas" id="convites"></div>
+
+  <div class="jogo esc">
+   <h3>Respira com a baleia</h3>
+   <p>Puxa o ar enquanto a bolha cresce, solta devagar enquanto ela diminui. Soltar mais devagar do que puxa é o que acalma o corpo. Três vezes.</p>
+   <div class="mar"><div class="bolha" id="bolha"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#baleia"/></svg></div><div class="respira" id="resp">quando quiser</div></div>
+   <p class="pens" id="balFim"></p>
+   <button id="iniBal">respirar junto</button>
+  </div>
+
+  <div class="jogo esc">
+   <h3>Perguntas pra pensar</h3>
+   <p>Uma de cada vez. Não tem resposta certa. Se quiser, me manda a sua.</p>
+   <p class="pens" id="perg" aria-live="polite"></p>
+   <div class="linha"><button id="pergOutra">outra pergunta</button><a class="pill" id="pergMandar" href="#">responder pro Tonas</a></div>
+  </div>
+
+  <div class="jogo esc">
+   <h3>Acende os vaga-lumes</h3>
+   <p>Cada vaga-lume guarda uma coisa que eu já pensei de você e nunca disse.</p>
+   <div class="noite" id="noite"></div>
+   <p class="pens" id="pens" aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+
+<section class="band verde">
+ <div class="in pote">
+  <h2>Pote de coisas verdadeiras</h2>
+  <p>Tudo aqui dentro é sobre você. Tira um papelzinho. Pode tirar mais de um, ninguém tá contando.</p>
+  <svg viewBox="0 0 120 140" aria-hidden="true"><rect x="30" y="6" width="60" height="16" rx="5" fill="#8a5a3c"/><path d="M24 26h72q8 0 8 10v86q0 14-14 14H30q-14 0-14-14V36q0-10 8-10z" fill="#ffffff30" stroke="#f3efe2" stroke-width="3"/><g fill="#ffe2c4"><rect x="32" y="96" width="22" height="12" rx="2" transform="rotate(-12 43 102)"/><rect x="58" y="100" width="24" height="12" rx="2" fill="#ffd166" transform="rotate(9 70 106)"/><rect x="40" y="78" width="22" height="12" rx="2" fill="#c8e6b8" transform="rotate(6 51 84)"/><rect x="66" y="80" width="20" height="12" rx="2" transform="rotate(-8 76 86)"/></g></svg>
+  <button id="poteBtn">tirar um papelzinho</button>
+  <div class="papelzinho" id="papel" aria-live="polite">…</div>
+ </div>
+</section>
+
+<a class="pill ir" href="#juntos">pra ficar de boa</a>
+<footer>
+ <p class="mao">bom dia, soninho.</p>
+ <p>Agora vai lá me mandar suas respostas. Tô esperando. A Sargenta Maria Eduarda também mandou, então é ordem.</p>
+</footer>
 
 <script>
-/* =====================================================================
-   TEXTOS — tudo que se lê fica aqui.
-   ===================================================================== */
-const T = {
-  abre: "Ainda está meio escuro aqui. Abre a janela e desce devagar, que o dia vai clareando com você.",
-
-  cedo: [
-    "Tem uma parte da manhã que ainda não foi de ninguém. É antes das mensagens, antes da faculdade, antes de alguém precisar de alguma resposta sua.",
-    "Eu quis deixar uma coisa pequena nesse pedaço. Não é pra você responder, nem pra você ter que sentir nada em especial. É só um bom dia mais comprido que o normal.",
-    "Se você está lendo isso deitada, com o olho meio fechado, está perfeito. Foi pensado pra isso."
-  ],
-
-  ano: [
-    "A gente se conhece há mais de um ano. Fiz a conta por cima e dá mais de trezentas e sessenta e cinco manhãs. Nem em todas a gente conversou, claro. Mas em muitas sim.",
-    "É engraçado como uma pessoa sai de ser um nome numa conversa e vira parte da rotina. Um dia você manda alguma coisa porque lembrou dela. Depois percebe que lembra dela por qualquer motivo: uma música, um bicho num vídeo, uma série que alguém comenta.",
-    "Você virou isso pra mim. Uma das pessoas que eu penso quando vejo uma coisa e acho que ela ia gostar.",
-    "E nesse tempo eu vi dias seus bons e dias pesados. Os dois contam. Um ano de amizade não é um ano de dias bonitos. É um ano de continuar aparecendo, do jeito que deu."
-  ],
-  anoHoje: "e hoje conta também.",
-
-  campo: "Você gosta de bicho, então o bom dia veio com plateia. Eles estão acordando agora, que nem você.",
-  dicaCampo: "toca num bicho pra ele reagir. toca no chão ou na água pra quem estiver perto vir ver.",
-
-  bilhetes: [
-    "Não precisa render hoje. Se render, ótimo. Se não, o dia continua sendo seu.",
-    "Toma água antes do café. Ou depois. Mas toma.",
-    "Se alguém te deixar pra baixo hoje, lembra que tem uma pessoa do outro lado da tela que acha você bem mais interessante do que esse alguém percebeu.",
-    "Você não precisa ter opinião sobre tudo nem resposta pra tudo. Às vezes \"não sei ainda\" é a resposta mais honesta.",
-    "Dá pra recomeçar o dia às três da tarde. Ninguém fiscaliza isso.",
-    "Repara num bicho hoje. Qualquer um. Um passarinho, uma formiga, um gato de rua. Você sempre foi boa nisso.",
-    "Se der vontade de falar muito sobre uma coisa que você gosta, fala. Eu ouço.",
-    "Cansaço não é defeito de caráter.",
-    "Você pode mudar de ideia sobre o que quer da vida quantas vezes precisar. Ninguém nasce com o mapa.",
-    "Um dia ruim não apaga um ano bom. Nem uma semana ruim.",
-    "Come alguma coisa que você goste hoje. Não precisa ser saudável. Precisa ser gostoso.",
-    "Ficar quieta também é um jeito de ser você.",
-    "Esse pote não acaba. Ele recomeça."
-  ],
-
-  lista: [
-    { t:"abrir a janela (já foi, você fez lá em cima)", r:"✓ de cara" },
-    { t:"beber um copo d'água", r:"boa" },
-    { t:"olhar pro céu uma vez", r:"tá bonito?" },
-    { t:"comer alguma coisa de verdade", r:"isso" },
-    { t:"não se cobrar por uma coisa só", r:"já é muito" },
-    { t:"mandar um áudio falando de algo que você gosta", r:"vou ouvir inteiro" }
-  ],
-  listaNota: "se você não marcar nenhum, o dia continua valendo do mesmo jeito.",
-  listaNotaCheia: "marcou tudo. eu não ia cobrar, mas fiquei feliz.",
-
-  vida: [
-    "Eu não tenho a vida resolvida, e acho que ninguém da nossa idade tem. A gente finge um pouco melhor ou um pouco pior, só isso.",
-    "O que eu fui aprendendo é que a vida não é uma fila de conquistas. É muito mais feita de manhãs normais. Acordar, ver o que tem pra hoje, rir de alguma bobagem, conversar com alguém de quem a gente gosta, dormir. Repetir.",
-    "Tem dias em que tudo isso parece pouco. Não é. É a maior parte do que existe.",
-    "Então se hoje for só um dia normal, sem nada de especial, que seja um normal bom. E se for um dia difícil, que pelo menos tenha começado com alguém te desejando bom dia de um jeito meio exagerado.",
-    "Você não precisa ser nenhuma versão específica de você pra isso valer. Pode acordar animada, pode acordar sem vontade de falar com ninguém. As duas Laras recebem o mesmo bom dia."
-  ],
-
-  fim: [
-    "Era só isso mesmo. Um bom dia com céu, bicho, bilhete e uma lista que não cobra nada.",
-    "Fica o tempo que quiser. Depois fecha e vai viver o dia."
-  ],
-  assina: "— de alguém que acordou querendo te mandar isso",
-
-  /* ---- campinho: bichos e fichas da manhã ---- */
-  campo_motor: {
-    dica: "",
-    especies: [
-      { id:"capivara", nome:"capivara", tipo:"chao", lat:"acordou primeiro", texto:"A capivara acorda e não faz nada com pressa. Fica ali, tomando sol, deixando o dia chegar. Um bom plano pra hoje, inclusive." },
-      { id:"baleia", nome:"baleia", tipo:"agua", lat:"respirando fundo", texto:"Baleia sobe pra respirar e depois some de novo. Ninguém acha estranho. Você também pode sumir um pouco e voltar." },
-      { id:"gato", nome:"gato", tipo:"chao", lat:"ainda com sono", texto:"O gato não quer acordar. O gato está certo. Cinco minutinhos não fazem mal a ninguém." },
-      { id:"libelula", nome:"libélula", tipo:"ar", lat:"já voando", texto:"A libélula é a mais acordada de todos. Tenta pegar ela. Spoiler: ela foge." },
-      { id:"coelho", nome:"coelho", tipo:"chao", lat:"procurando café da manhã", texto:"O coelho saiu atrás de comida antes de qualquer coisa. Prioridades certas." },
-      { id:"inseto", nome:"besouro", tipo:"chao", lat:"andando devagar", texto:"O besouro vai atravessar o campinho inteiro hoje. Devagar, mas vai. Às vezes é assim que dá." },
-      { id:"pato", nome:"pato", tipo:"agua", visitante:true, lat:"visitante", texto:"O pato veio só dar bom dia também. Quá." },
-      { id:"sapo", nome:"sapo", tipo:"chao", visitante:true, lat:"visitante", texto:"O sapo acordou de mau humor. Toca nele que ele pula e melhora." }
-    ],
-    reacoes: { capivara:["bom dia","…","🍊","sol bom"], gato:["zzz","mrrr","só mais 5"], coelho:["!"], sapo:["croc"], pato:["quá","bom dia"], baleia:["fsshh"], inseto:["·"], libelula:["~"] },
-    botoes: { mais:"+ capivara", juntar:"chamar todo mundo", agito:"espalhar" }
-  }
-};
-
-/* ============================== MONTAGEM ============================== */
+{
 const $=s=>document.querySelector(s);
-const h=(tag,attrs={},html='')=>{const e=document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(html)e.innerHTML=html;return e;};
-const ps=a=>a.map(t=>`<p>${t}</p>`).join('');
-const calmoMov=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const raiz=document.documentElement;
+const wa=t=>'https://wa.me/?text='+encodeURIComponent(t);
+const h=new Date().getHours();
+$('#saud').textContent=h<5?'bom dia (você devia estar dormindo, soninho),':h<12?'bom dia,':h<18?'bom dia (sim, às '+h+'h, soninho),':'bom dia adiantado,';
 
-$('#txt-abre').textContent=T.abre;
-$('#txt-cedo').innerHTML=ps(T.cedo);
-$('#txt-ano').innerHTML=ps(T.ano);
-$('#txt-campo').textContent=T.campo; $('#dica-campo').textContent=T.dicaCampo;
-$('#txt-vida').innerHTML=ps(T.vida);
-$('#txt-fim').innerHTML=ps(T.fim); $('#assina').textContent=T.assina;
+const BILHETES=[
+ 'Bom dia, soninho. Se você tá lendo isso indo pro trabalho, pronto: o caminho já ficou melhor. Bom trabalho hoje. Você é foda, nunca esquece disso.',
+ 'Lembrete importante: você é bocó. Mas é a bocó mais legal que eu conheço, então tá tudo certo.',
+ 'Você tem um jeito de contar as coisas que faz qualquer história ficar maior. Quando você se empolga falando de algo, dá vontade de largar tudo e ir assistir também.',
+ 'Você é daquelas pessoas que percebe os bichinhos pequenos: a libélula, o besourinho, o gato no muro. Quem enxerga isso enxerga o mundo com mais carinho.',
+ 'Escolher Educação Física foi tão a sua cara. Você vai ser aquela professora que a criança lembra pro resto da vida.',
+ 'Se você fosse um bicho, seria uma capivara: todo mundo quer ficar perto e ninguém sabe explicar direito por quê.',
+ 'Uma coisa que eu gosto na gente: a conversa nunca dá trabalho. Ela simplesmente acontece.',
+ 'Pode contar comigo pra qualquer coisa. Pra conversar, pra ficar em silêncio junto, pra discutir série de madrugada. Eu tô aqui, e não é só hoje.',
+ 'Tem gente que some quando o assunto fica sério. Eu não sou assim. Pode guardar isso.'
+];
+let bi=0;
+const mostraB=()=>{$('#bTxt').textContent=BILHETES[bi];$('#bNum').textContent=`${bi+1} de ${BILHETES.length}`};
+$('#bOutro').onclick=()=>{bi=(bi+1)%BILHETES.length;mostraB()};mostraB();
 
-/* hora de verdade no topo */
-(function(){ const d=new Date(), hh=String(d.getHours()).padStart(2,'0'), mm=String(d.getMinutes()).padStart(2,'0');
-  const per=d.getHours()<5?'(ainda é madrugada. guarda pra quando acordar?)':d.getHours()<12?'de manhã':d.getHours()<18?'(tá, já é de tarde. vale igual)':'(é de noite. guarda pra amanhã cedo?)';
-  $('#hora').textContent=`${hh}:${mm} ${per}`; })();
+const ORD=[
+ ['ATENÇÃO, RECRUTA! Beber água agora. Um copo inteiro. Estou observando.','ela não tá observando, relaxa'],
+ ['Fica proibido falar mal de si mesma. Infração grave. Pena: assistir vídeo de capivara por 10 minutos.','essa pena é boa demais, tô quase infringindo'],
+ ['Mandar mensagem pro Tonas quando chegar no trabalho. Só pra saber que chegou viva.','tá bom, sargenta, eu mando'],
+ ['Fazer o trabalho com a competência de sempre e voltar pra casa com a cabeça leve.','sim senhora, sargenta'],
+ ['Responder as mensagens do Tonas com no mínimo três palavras. "kkk" não conta como palavra.','kkkkkkk'],
+ ['Comer alguma coisa que não seja só bolo.','bolacha recheada às vezes tem fruta no nome'],
+ ['Rir de pelo menos uma coisa idiota hoje. Este site conta. Sem moleza!','tá contando'],
+ ['Lembrar que é incrível. Isso não é sugestão, recruta. É ORDEM.','tá bom, sargenta, sim senhora'],
+ ['Escolher uma série ou um livro novo, começar hoje e depois contar tudo pro Tonas. Com detalhe. Relatório completo.','vou escolher a mais longa só de birra'],
+ ['Parar de ser bocó. ...Ordem cancelada. Missão impossível. Dispensada.','ei!!']
+];
+let oi=0,tSus;
+const mostraO=()=>{$('#ordem').textContent=ORD[oi][0];$('#oNum').textContent=oi+1;};
+$('#oProx').onclick=()=>{oi=(oi+1)%ORD.length;mostraO()};mostraO();
 
-/* o céu clareia com a rolagem; abrir a janela dá o primeiro empurrão */
-let empurrao=0;
-function atualizaCeu(){ const max=document.documentElement.scrollHeight-innerHeight; const p=max>0?scrollY/max:1;
-  raiz.style.setProperty('--dia',Math.min(1,Math.max(empurrao,p*1.15)).toFixed(3)); }
-addEventListener('scroll',()=>requestAnimationFrame(atualizaCeu),{passive:true}); addEventListener('resize',atualizaCeu);
-$('#abrir-janela').onclick=()=>{ empurrao=.22; atualizaCeu(); $('#cedo').scrollIntoView({behavior:calmoMov?'auto':'smooth'}); };
-$('#de-novo').onclick=()=>{ empurrao=0; scrollTo({top:0,behavior:calmoMov?'auto':'smooth'}); };
-atualizaCeu();
+const POEMAS=[
+ ['Manhã',`O dia acordou cedo,
+botou o sol no lugar,
+pintou o céu de laranja
+e falou: pronto,
+agora pode vir a Lara.
 
-/* manhãs contadas */
-(function(){ const tr=$('#trilha-dias'); for(let i=0;i<120;i++) tr.appendChild(h('i'));
-  const sobra=h('span',{class:'nota-mao'}); sobra.textContent='(e mais umas duzentas e tantas que não couberam aqui)'; tr.after(sobra);
-  $('#contar-hoje').onclick=e=>{ const n=$('#n-manhas'); n.textContent='366+'; const d=h('i',{class:'hoje'}); tr.appendChild(d); e.target.textContent=T.anoHoje; e.target.disabled=true; }; })();
+Porque tem dia que é só dia.
+E tem dia que fica bom
+no instante em que você
+aparece nele.`],
+ ['Libélula',`Tem gente que passa
+como vento forte,
+bagunça tudo e vai.
 
-/* pote de bilhetes: não repete até acabar */
-(function(){ const pote=$('#pote'), bi=$('#bilhete'); let ordem=[], k=0;
-  const embaralha=()=>{ ordem=T.bilhetes.map((_,i)=>i).sort(()=>Math.random()-.5); k=0; };
-  embaralha();
-  pote.onclick=()=>{ if(k>=ordem.length) embaralha(); const t=T.bilhetes[ordem[k++]];
-    pote.classList.remove('chacoalha'); void pote.offsetWidth; pote.classList.add('chacoalha');
-    bi.classList.remove('novo'); void bi.offsetWidth; bi.classList.add('novo');
-    bi.innerHTML=`${t}<small>bilhete ${k} de ${ordem.length}</small>`; }; })();
+Você passa como libélula:
+leve, brilhando de lado,
+e quem viu
+fica olhando o lugar
+onde você esteve.`],
+ ['Pode contar',`Se o dia apertar,
+se o mundo falar alto,
+se der tudo certo
+e você quiser contar pra alguém,
 
-/* lista que não cobra */
-(function(){ const ul=$('#lista'), nota=$('#lista-nota');
-  T.lista.forEach((it,i)=>{ const li=h('li'); li.innerHTML=`<label><input type="checkbox" id="item-${i}"${i===0?' checked':''}><span>${it.t}</span><span class="resposta" aria-live="polite">${i===0?it.r:''}</span></label>`;
-    const cb=li.querySelector('input'), r=li.querySelector('.resposta');
-    cb.addEventListener('change',()=>{ r.textContent=cb.checked?it.r:''; const todos=[...ul.querySelectorAll('input')].every(x=>x.checked); nota.textContent=todos?T.listaNotaCheia:T.listaNota; });
-    ul.appendChild(li); });
-  nota.textContent=T.listaNota; })();
+pode contar comigo.
+Pras coisas grandes,
+pras coisas bobas,
+pras que só a gente entende.
 
-/* campinho: liga o motor quando a seção aparece */
-T.campo_original=T.campo; T.campo=T.campo_motor;
-/* caderno de campo: campinho vivo */
-(function(){
-  const arte={
-    capivara:'<svg viewBox="0 0 70 50"><path d="M8 34 C6 20 18 12 36 12 C48 12 56 14 60 20 C66 22 68 28 64 32 C62 38 56 42 46 42 L16 42 C11 42 8 39 8 34Z" fill="#a8774a" stroke="#5a3d22" stroke-width="2"/><path d="M14 42 V48 M24 42 V48 M46 42 V48 M54 41 V47" stroke="#5a3d22" stroke-width="3" stroke-linecap="round"/><circle cx="57" cy="22" r="1.8" fill="#2a2a2e"/><path d="M50 13 C50 9 54 9 54 13" fill="#8a5f38" stroke="#5a3d22" stroke-width="1.6"/><ellipse cx="65" cy="28" rx="2" ry="1.4" fill="#2a2a2e"/></svg>',
-    baleia:'<svg viewBox="0 0 70 44"><path d="M4 24 C7 10 40 6 54 18 C57 14 63 10 67 11 C65 17 64 20 66 26 C61 26 58 24 54 22 C40 36 12 37 4 24Z" fill="#6f8f9a" stroke="#2f4f56" stroke-width="2"/><path d="M10 28 C26 34 42 33 52 26" stroke="#a9c4bf" stroke-width="1.6" fill="none"/><circle cx="16" cy="20" r="1.8" fill="#f1eee6"/></svg>',
-    gato:'<svg viewBox="0 0 50 50"><path d="M12 44 C9 26 13 20 17 18 L15 7 L22 13 L28 13 L35 7 L33 19 C39 22 40 32 37 44Z" fill="#2a2a2e"/><circle cx="21" cy="23" r="1.8" fill="#cdbf5a"/><circle cx="29" cy="23" r="1.8" fill="#cdbf5a"/><path d="M37 40 C47 38 49 26 44 20" fill="none" stroke="#2a2a2e" stroke-width="3.4" stroke-linecap="round"/></svg>',
-    libelula:'<svg viewBox="0 0 40 40"><g class="asas" fill="rgba(77,102,179,.25)" stroke="#21402a" stroke-width="1.4"><ellipse cx="12" cy="14" rx="10" ry="3" transform="rotate(-10 12 14)"/><ellipse cx="28" cy="14" rx="10" ry="3" transform="rotate(10 28 14)"/><ellipse cx="13" cy="19" rx="8" ry="2.4" transform="rotate(8 13 19)"/><ellipse cx="27" cy="19" rx="8" ry="2.4" transform="rotate(-8 27 19)"/></g><path d="M20 11 V37" stroke="#3d6b2c" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="10" r="2.8" fill="#3d6b2c"/></svg>',
-    coelho:'<svg viewBox="0 0 44 48"><ellipse cx="17" cy="10" rx="3.4" ry="9" transform="rotate(-10 17 10)" fill="#ece6d8" stroke="#6b6c74" stroke-width="1.6"/><ellipse cx="25" cy="10" rx="3.4" ry="9" transform="rotate(8 25 10)" fill="#ece6d8" stroke="#6b6c74" stroke-width="1.6"/><ellipse cx="22" cy="34" rx="13" ry="11" fill="#ece6d8" stroke="#6b6c74" stroke-width="1.6"/><circle cx="21" cy="22" r="7" fill="#ece6d8" stroke="#6b6c74" stroke-width="1.6"/><circle cx="19" cy="21" r="1.4" fill="#2a2a2e"/></svg>',
-    inseto:'<svg viewBox="0 0 40 30"><g stroke="#2a2a2e" stroke-width="1.6"><path d="M14 10 L9 3 M22 10 L27 3 M12 16 L4 16 M24 16 L33 16 M14 22 L9 28 M22 22 L27 28"/></g><ellipse cx="18" cy="16" rx="10" ry="8" fill="#3d6b2c"/><path d="M18 8 V24" stroke="#2a4a1f" stroke-width="1.2"/><circle cx="30" cy="16" r="4" fill="#2a4a1f"/></svg>',
-    pato:'<svg viewBox="0 0 50 40"><path d="M6 26 C6 18 16 16 26 20 L30 20 C30 10 42 8 44 16 L50 18 L44 20 C44 30 34 34 22 34 C12 34 6 32 6 26Z" fill="#f6f1e2" stroke="#2a2a2e" stroke-width="1.8"/><circle cx="40" cy="14" r="1.4" fill="#2a2a2e"/><path d="M44 16 L50 18 L44 20Z" fill="#cdbf5a"/></svg>',
-    sapo:'<svg viewBox="0 0 44 34"><ellipse cx="22" cy="22" rx="16" ry="10" fill="#7aa858" stroke="#3d6b2c" stroke-width="1.8"/><circle cx="14" cy="11" r="5" fill="#7aa858" stroke="#3d6b2c" stroke-width="1.8"/><circle cx="30" cy="11" r="5" fill="#7aa858" stroke="#3d6b2c" stroke-width="1.8"/><circle cx="14" cy="11" r="1.8" fill="#2a2a2e"/><circle cx="30" cy="11" r="1.8" fill="#2a2a2e"/><path d="M16 24 Q22 28 28 24" stroke="#3d6b2c" stroke-width="1.6" fill="none"/></svg>'
-  };
-  const tam={capivara:74,baleia:96,gato:54,libelula:46,coelho:48,inseto:34,pato:52,sapo:42};
-  const campo=$('#campo'), ficha=$('#ficha-campo'), botoes=$('#campo-botoes');
-  const info=Object.fromEntries(T.campo.especies.map(e=>[e.id,e]));
-  const bichos=[]; let W=0,H=0;
-  const medir=()=>{ W=campo.clientWidth; H=campo.clientHeight; };
-  const zona=t=> t==='agua'?[H*.64+4,H-6] : t==='ar'?[6,H*.5] : [H*.2,H*.64-2];
-  const alvoAleatorio=b=>{ const [y0,y1]=zona(b.tipo); return {x:Math.random()*(W-b.t), y:y0+Math.random()*Math.max(1,(y1-y0-b.t*0.7))}; };
-  function fala(b,txt){ const s=h('span',{class:'balaozinho','aria-hidden':'true'}); s.textContent=txt; b.el.appendChild(s); setTimeout(()=>s.remove(),1500); }
-  function abreFicha(e){ ficha.innerHTML=`<span class="lat">${e.lat}</span><h3>${e.nome}</h3><p>${e.texto}</p>`; }
-  function criar(id,x,y){
-    const e=info[id], t=tam[id];
-    const el=h('button',{class:'vivo','aria-label':e.nome+(e.visitante?' (visitante)':'')},`<span class="vira">${arte[id]}</span>`);
-    el.style.setProperty('--t',t+'px');
-    const b={id,el,t,tipo:e.tipo,x:0,y:0,alvo:null,pausa:Math.random()*2000,vel:id==='libelula'?70:id==='inseto'?16:id==='capivara'?14:id==='baleia'?18:30,toques:0};
-    const a=alvoAleatorio(b); b.x=x??a.x; b.y=y??a.y;
-    el.addEventListener('click',ev=>{ ev.stopPropagation(); reage(b); });
-    campo.appendChild(el); bichos.push(b); poe(b); return b;
-  }
-  function poe(b){ b.el.style.transform=`translate(${b.x}px,${b.y}px)`; b.el.style.zIndex=Math.round(b.y+ (b.tipo==='ar'?1000:0)); }
-  function reage(b){
-    b.el.classList.remove('pulo'); void b.el.offsetWidth; b.el.classList.add('pulo');
-    abreFicha(info[b.id]); b.toques++;
-    const r=T.campo.reacoes[b.id]||['!']; fala(b, r[(b.toques-1)%r.length]);
-    if(b.id==='libelula'){ b.alvo=alvoAleatorio(b); b.pausa=0; b.fuga=true; }            // foge rapidinho
-    else if(b.id==='sapo'){ const a=alvoAleatorio(b); b.x=Math.max(0,Math.min(W-b.t,b.x+(Math.random()<.5?-60:60))); b.y=a.y; poe(b); }
-    else { b.alvo=null; b.pausa=1400; }
-    if(b.id==='capivara' && b.toques%3===0){ // a cada 3 toques, todo mundo vem ficar perto dela
-      bichos.forEach(o=>{ if(o!==b && o.tipo!=='ar'){ const [y0,y1]=zona(o.tipo); o.alvo={x:Math.max(0,Math.min(W-o.t,b.x+(Math.random()*160-80))), y:Math.max(y0,Math.min(y1-o.t*.7,b.y+(Math.random()*40-20)))}; o.pausa=0; } });
-      fala(b,'todo mundo aqui');
-    }
-  }
-  // tocar no chão ou na água: quem está perto vem ver
-  campo.addEventListener('click',ev=>{
-    const r=campo.getBoundingClientRect(), x=ev.clientX-r.left, y=ev.clientY-r.top;
-    const m=h('span',{class:'marca-toque','aria-hidden':'true'}); m.style.left=x+'px'; m.style.top=y+'px'; campo.appendChild(m); setTimeout(()=>m.remove(),1000);
-    const l=h('span',{class:'laranja','aria-hidden':'true'}); l.style.left=x+'px'; l.style.top=y+'px'; campo.appendChild(l); setTimeout(()=>{l.style.opacity=0;setTimeout(()=>l.remove(),400)},2600);
-    const naAgua=y>H*.64;
-    bichos.slice().sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)).filter(b=>b.tipo==='ar'||(b.tipo==='agua')===naAgua).slice(0,3)
-      .forEach(b=>{ const [y0,y1]=zona(b.tipo); b.alvo={x:Math.max(0,Math.min(W-b.t,x-b.t/2)),y:Math.max(y0,Math.min(y1-b.t*.7,y-b.t/2))}; b.pausa=0; });
-  });
-  // botões
-  const bMais=h('button'); bMais.textContent=T.campo.botoes.mais;
-  const bJuntar=h('button'); bJuntar.textContent=T.campo.botoes.juntar;
-  const bEspalha=h('button'); bEspalha.textContent=T.campo.botoes.agito;
-  const cont=h('span',{class:'contagem','aria-live':'polite'});
-  const conta=()=>{ const n=bichos.filter(b=>b.id==='capivara').length; cont.textContent=`${n} capivara${n>1?'s':''}`; };
-  bMais.onclick=()=>{ if(bichos.filter(b=>b.id==='capivara').length>=8){ cont.textContent='8 capivaras, o campinho lotou'; return; } const c=criar('capivara',Math.random()*(W-74),H*.2-10); c.alvo=alvoAleatorio(c); conta(); };
-  bJuntar.onclick=()=>{ const cx=W/2; bichos.forEach(b=>{ const [y0,y1]=zona(b.tipo); b.alvo={x:Math.max(0,Math.min(W-b.t,cx-b.t/2+(Math.random()*140-70))),y:y0+(y1-y0)*.4}; b.pausa=0; }); };
-  bEspalha.onclick=()=>{ bichos.forEach(b=>{ b.alvo=alvoAleatorio(b); b.pausa=0; }); };
-  botoes.append(bMais,bJuntar,bEspalha,cont);
-  // animação: só roda com o capítulo aberto
-  let ult=0, rodando=false;
-  function laco(t){
-    const dt=Math.min(60,t-(ult||t))/1000; ult=t;
-    for(const b of bichos){
-      if(b.pausa>0){ b.pausa-=dt*1000; b.el.classList.remove('anda'); continue; }
-      if(!b.alvo){ b.alvo=alvoAleatorio(b); }
-      const dx=b.alvo.x-b.x, dy=b.alvo.y-b.y, d=Math.hypot(dx,dy), v=b.vel*(b.fuga?3:1)*dt;
-      if(d<=v){ b.x=b.alvo.x; b.y=b.alvo.y; b.alvo=null; b.fuga=false; b.pausa=1500+Math.random()*4000; }
-      else { b.x+=dx/d*v; b.y+=dy/d*v; if(Math.abs(dx)>2) b.el.classList.toggle('esq',dx<0); b.el.classList.add('anda'); }
-      poe(b);
-    }
-    if(rodando) requestAnimationFrame(laco);
-  }
-  window.campoAtivo=on=>{ medir(); if(on&&!rodando&&!calmoMov){ rodando=true; ult=0; requestAnimationFrame(laco);} if(!on) rodando=false; };
-  addEventListener('resize',medir);
-  // população inicial (medida feita quando o capítulo abre)
-  window.campoPovoar=()=>{ if(bichos.length) return; medir();
-    ['capivara','capivara','baleia','gato','libelula','coelho','inseto','pato','sapo'].forEach(id=>criar(id)); conta(); };
-})();
+Não é promessa bonita.
+É só o jeito que eu sou.`],
+ ['Coisas que eu sei',`Sei que você sente as histórias
+e defende personagem
+como se fosse amigo de infância.
 
+Sei que você olha pros bichos
+com um carinho
+que pouca gente tem.
 
-(function(){ const sec=$('#campinho');
-  if('IntersectionObserver' in window){ new IntersectionObserver(es=>{ const v=es[0].isIntersecting; if(v) window.campoPovoar(); window.campoAtivo(v); },{threshold:.15}).observe(sec); }
-  else { window.campoPovoar(); window.campoAtivo(true); } })();
+Sei pouco de muita coisa,
+mas disso eu tenho certeza:
+o mundo é melhor com você nele.
+Inclusive com a parte bocó.`]
+];
+$('#poemas').innerHTML=POEMAS.map(([t,p])=>`<article class="poema"><h3>${t}</h3><p>${p}</p></article>`).join('');
+
+const MOM=[
+ ['Quando a gente se conheceu','Um papo à toa que virou mais de um ano de conversa. Nenhum dos dois esperava isso, e foi a melhor surpresa.'],
+ ['Quando você achou que a gente ia ficar uma semana sem se falar','E não ficou. Nem uma semana, nem perto disso. Você errou feio, e eu adoro quando você erra assim.'],
+ ['Quando as séries viraram nossas','Alaska, Outer Banks, Edgerunners. Você contando cada parte com aquele brilho. Eu ouvindo e já gostando antes de assistir.'],
+ ['Quando você escolheu seu caminho','Saiu do "não sei o que eu quero" pro "vou fazer Educação Física". Eu vi isso acontecer e fiquei orgulhoso de verdade.'],
+ ['Agora','Esse site é só mais um jeito de dizer que eu tô aqui. Nos dias bons, nos dias corridos, em qualquer dia.']
+];
+$('#momentos').innerHTML=MOM.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('');
+
+/* capivara */
+const campo=$('#campo'),capi=$('#capi'),aviso=$('#aviso');
+const FRASES=['Você deixa qualquer lugar mais leve.','Sua gentileza é rara, cuida bem dela.','Você é a pessoa que a capivara escolheria pra dividir o lago.','A capivara disse que você é bocó. Mas disse com carinho.','Pronto, a capivara tá cheia e feliz. Igual a gente quando fala com você.'];
+let px=50,tangs=[],pegas=0,rodando=false,ult=0,prox=0,timerAv;
+const pos=e=>{const r=campo.getBoundingClientRect();px=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));capi.style.left=px+'%'};
+capi.style.left='50%';
+campo.addEventListener('pointerdown',pos);campo.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse'||rodando)pos(e)});
+const avisa=t=>{aviso.textContent=t;aviso.hidden=false;clearTimeout(timerAv);timerAv=setTimeout(()=>aviso.hidden=true,3200)};
+const loop=t=>{
+ if(!rodando)return;const dt=Math.min(40,t-(ult||t));ult=t;
+ if(t>prox){const el=document.createElement('div');el.className='tang';const o={el,x:8+Math.random()*84,y:-30,v:.09+Math.random()*.05};el.style.left=o.x+'%';campo.appendChild(el);tangs.push(o);prox=t+900+Math.random()*500}
+ const H=campo.clientHeight;
+ tangs=tangs.filter(o=>{o.y+=o.v*dt;o.el.style.top=o.y+'px';
+  if(o.y>H-80&&o.y<H-40&&Math.abs(o.x-px)<11){o.el.remove();pegas++;$('#placar').textContent=pegas+(pegas==1?' tangerina':' tangerinas');if(pegas%5==0)avisa(FRASES[Math.min(pegas/5-1,4)]);if(pegas>=25){rodando=false;$('#capaCapi').hidden=false;$('#capaCapi').querySelector('p').textContent='a capivara agradece. jogar de novo?'}return false}
+  if(o.y>H){o.el.remove();return false}return true});
+ requestAnimationFrame(loop)};
+$('#iniCapi').onclick=()=>{tangs.forEach(o=>o.el.remove());tangs=[];pegas=0;$('#placar').textContent='0 tangerinas';$('#capaCapi').hidden=true;rodando=true;ult=0;prox=0;requestAnimationFrame(loop)};
+
+/* memória */
+const BICHOS=['capi','baleia','gato','coelho','libelula','joaninha'];
+const NOMES={capi:'capivara',baleia:'baleia',gato:'gato',coelho:'coelho',libelula:'libélula',joaninha:'joaninha'};
+let abertas=[],travado=false,pares=0;
+const monta=()=>{const d=[...BICHOS,...BICHOS].sort(()=>Math.random()-.5);pares=0;abertas=[];$('#memFim').textContent='';
+ $('#grade').innerHTML=d.map((b,i)=>`<button class="carta" data-b="${b}" aria-label="carta ${i+1}"><svg viewBox="0 0 ${b=='capi'?'84 64':'64 64'}"><use href="#${b}"/></svg></button>`).join('')};
+$('#grade').onclick=e=>{const c=e.target.closest('.carta');if(!c||travado||c.classList.contains('virada')||c.classList.contains('par'))return;
+ c.classList.add('virada');c.setAttribute('aria-label',NOMES[c.dataset.b]);abertas.push(c);
+ if(abertas.length==2){const[a,b]=abertas;abertas=[];
+  if(a.dataset.b==b.dataset.b){a.classList.replace('virada','par');b.classList.replace('virada','par');pares++;
+   if(pares==6)$('#memFim').textContent='Achou todos. A Sargenta Maria Eduarda aprova. Raramente acontece.'}
+  else{travado=true;setTimeout(()=>{a.classList.remove('virada');b.classList.remove('virada');a.setAttribute('aria-label','carta');b.setAttribute('aria-label','carta');travado=false},850)}}};
+$('#memDe').onclick=monta;monta();
+
+/* isso ou aquilo */
+const IO=[['capivara','baleia'],['Outer Banks','Edgerunners'],['manhã de sol','noite de chuva'],['série nova','reassistir a favorita'],['livro','filme'],['gato','coelho'],['praia','mato'],['doce','salgado'],['Lara','Maria Eduarda'],['vaga-lume','libélula']];
+let ii=0,esc=[];
+const io=$('#io');
+const desenha=()=>{if(ii<IO.length){const[a,b]=IO[ii];io.innerHTML=`<p class="dica">${ii+1} de ${IO.length}</p><div class="linha"><button data-v="${a}">${a}</button><span>ou</span><button data-v="${b}">${b}</button></div>`;return}
+ const txt='Minhas escolhas no isso ou aquilo: '+esc.join(', ')+'. Agora manda as suas!';
+ io.innerHTML=`<p class="fim">Prontinho. Me manda isso, que eu te mando as minhas e a gente vê onde a gente discorda.</p><p>${esc.join(' · ')}</p><div class="linha"><a class="pill" href="${wa(txt)}">mandar pro Tonas</a><button class="btn2" id="ioDe">de novo</button></div>`;
+ $('#ioDe').onclick=()=>{ii=0;esc=[];desenha()}};
+io.onclick=e=>{const b=e.target.closest('button[data-v]');if(!b)return;esc.push(b.dataset.v);ii++;desenha()};desenha();
+
+/* juntos */
+const CONV=[
+['Tira da cabeça e põe no papel','Escreve tudo o que tá rodando na sua cabeça, sem organizar, do jeito que vier. Pensamento escrito pesa menos do que pensamento guardado.',''],
+['Uma coisa só pra hoje','Quando tudo parece muito, escolhe uma única coisa pequena pra resolver hoje. Só uma. O resto espera amanhã, e tudo bem.',''],
+['Corpo primeiro','Um copo d\'água, uns minutos de alongamento, um pouco de sol na cara. Às vezes a cabeça só acalma depois que o corpo é cuidado. Você estuda isso, sabe melhor que eu.',''],
+['Olha pra trás um pouquinho','Lembra de alguma coisa que você achava que não ia conseguir e conseguiu. Escolher o seu curso foi uma delas. Você já fez muita coisa difícil.',''],
+['Muda o cenário','Dez minutos fora de onde você tá: a janela, a calçada, a rua. Repara num bicho, numa árvore, numa nuvem. Lugar novo, pensamento novo.',''],
+['Me conta o melhor e o pior do dia','No fim do dia, me manda as duas coisas. Eu escuto as duas com a mesma atenção. Falar alivia.','melhor do dia: / pior do dia:'],
+['Me apresenta um bicho','Quando quiser distrair a cabeça, me manda um bicho que eu nunca ouvi falar e uma curiosidade dele.','bicho do dia:']];
+$('#convites').innerHTML=CONV.map(([t,d,m])=>`<details><summary>${t}</summary><p>${d}</p>${m?`<p><a style="color:#ffd98a;font-weight:800" href="${wa(m)}">mandar pro Tonas</a></p>`:''}</details>`).join('');
+const PERG=['Qual versão sua de um ano atrás ficaria orgulhosa de você hoje, e por quê?','O que você faria se tivesse certeza de que ia dar certo?','Do que você gosta em você que ninguém costuma elogiar?','Qual coisa pequena sempre te deixa melhor, mesmo num dia ruim?','Como seria um dia bom, de verdade, daqui a cinco anos?','O que você precisa ouvir hoje?','Qual foi a última vez que você riu até doer a barriga?','O que você ia dizer pra uma amiga que estivesse sentindo o que você sente hoje?','Qual lugar te deixa em paz só de pensar nele?','O que você quer levar com você pro próximo ano, e o que quer deixar pra trás?'];
+let pq=Math.floor(Math.random()*PERG.length);
+const mostraP=()=>{$('#perg').textContent=PERG[pq];$('#pergMandar').href=wa('Pergunta: '+PERG[pq]+'\nMinha resposta: ')};
+$('#pergOutra').onclick=()=>{pq=(pq+1)%PERG.length;mostraP()};mostraP();
+const BONS=['Você é muito engraçada, e acho que nem sabe disso.','Você tem um gosto ótimo, e isso não é pouca coisa.','Você lembra de detalhes que ninguém lembra. É um superpoder.','Quando você se empolga, a conversa inteira muda de cor.','Com você eu consigo falar de tudo e de nada, e as duas coisas são boas.','Você vai ser uma professora incrível.','Você é uma das melhores coisas que a internet já me deu.','Quando você me conta alguma coisa, fica guardada comigo. Sempre.'];
+const noite=$('#noite');let acesos=0;
+noite.innerHTML=BONS.map((_,i)=>`<button class="vaga" style="left:${8+(i*37)%80}%;top:${10+(i*53)%70}%;animation-delay:${(i%5)*.4}s" data-i="${i}" aria-label="vaga-lume ${i+1}"></button>`).join('');
+noite.onclick=e=>{const b=e.target.closest('.vaga');if(!b)return;$('#pens').textContent=BONS[b.dataset.i];if(!b.classList.contains('ok')){b.classList.add('ok');acesos++;if(acesos==BONS.length)setTimeout(()=>$('#pens').textContent='Acendeu todos. Agora você sabe um pouco do que eu acho de você.',3500)}};
+
+/* baleia */
+let resp=false;
+$('#iniBal').onclick=async()=>{if(resp)return;resp=true;$('#balFim').textContent='';const bo=$('#bolha'),tx=$('#resp'),w=ms=>new Promise(r=>setTimeout(r,ms));
+ for(let i=1;i<=3;i++){tx.textContent=`puxa o ar (${i} de 3)`;bo.classList.remove('solta');bo.classList.add('cheia');await w(4000);tx.textContent='segura';await w(2000);tx.textContent='solta devagar';bo.classList.add('solta');bo.classList.remove('cheia');await w(6000)}
+ tx.textContent='pronto';$('#balFim').textContent='Fez bem. Volta aqui sempre que a cabeça acelerar.';resp=false};
+
+/* pote */
+const POTE=['Você é muito mais bonita do que imagina, por dentro e por fora.','Seu coração é do tamanho de uma baleia.','Você tem um gosto ótimo pra séries, livros e pessoas.','Você faz bem pros outros sem nem perceber.','Seu jeito de se empolgar com as coisas é contagiante.','Você foi corajosa por escolher seu caminho.','Você é calma igual capivara e brilhante igual libélula.','Você é bocó de um jeito que deveria ser patrimônio histórico.','Se eu pudesse escolher de novo com quem conversar todo esse tempo, escolheria você de novo.','Você é suficiente. Do jeitinho que você é, soninho.'];
+let ordem=[...POTE].sort(()=>Math.random()-.5),pi=0;
+$('#poteBtn').onclick=()=>{$('#papel').textContent=ordem[pi++%ordem.length]};
+}
 </script>
 </body>
 </html>
