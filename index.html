@@ -631,6 +631,28 @@ const VEST=[
   ['coração rosa',[38.5,61.5].map(x=>`<path d="M${x} 28.8l-5.2-5.2a3 3 0 0 1 5.2-3.4 3 3 0 0 1 5.2 3.4z" fill="#f4a7c1" fill-opacity=".8" stroke="#e8638f" stroke-width=".7"/>`).join('')+`<path d="M43.7 22.4H56.3" stroke="#e8638f" stroke-width=".8"/>`],
   ['redondo dourado',[38.5,61.5].map(x=>`<circle cx="${x}" cy="24" r="4.6" fill="#ffffff25" stroke="#c9a24a" stroke-width=".7"/>`).join('')+`<path d="M43.1 23.4Q50 21.4 56.9 23.4" stroke="#c9a24a" stroke-width=".7" fill="none"/>`]],'26 12 48 24']
 ];
+
+const MK={
+ blush:(c='#f2708a',o=.55,r=3.6)=>[34.6,65.4].map(x=>`<ellipse cx="${x}" cy="30" rx="${r}" ry="${r*.6}" fill="${c}" opacity="${o}"/>`).join(''),
+ boca:(c,brilho)=>`<path d="M45.4 38.4q2.3-1.3 4.6.2q2.3-1.5 4.6-.2q-1.8 3.2-4.6 3.2t-4.6-3.2z" fill="${c}"/>`+(brilho?`<path d="M47.6 39.6q1.2-.4 2 0" stroke="#fff" stroke-width=".6" opacity=".85" fill="none" stroke-linecap="round"/>`:''),
+ sombra:(c,o=.6)=>[39,61].map(x=>`<path d="M${x-4.4} 21.8Q${x} 15.6 ${x+4.4} 21.8Q${x} 19.4 ${x-4.4} 21.8Z" fill="${c}" opacity="${o}"/>`).join(''),
+ gatinho:(c='#141417')=>`<path d="M35.8 22.2L32.6 19.8M36 22.2q3-3.8 6.2-.4M64.2 22.2L67.4 19.8M64 22.2q-3-3.8-6.2-.4" stroke="${c}" stroke-width="1" fill="none" stroke-linecap="round"/>`,
+ luz:`<path d="M47 27.6h6" stroke="#fff" stroke-width="1" opacity=".5" stroke-linecap="round"/><ellipse cx="36.6" cy="27.4" rx="1.6" ry=".7" fill="#fff" opacity=".45"/><ellipse cx="63.4" cy="27.4" rx="1.6" ry=".7" fill="#fff" opacity=".45"/>`,
+ sardas:[[33,29],[35,31],[36.6,28.6],[34,32.4],[67,29],[65,31],[63.4,28.6],[66,32.4],[48,27],[52,27]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".45" fill="#5a3324" opacity=".7"/>`).join(''),
+ strass:[[33.6,25.8,'#7fc8e8'],[66.4,25.8,'#f4a7c1'],[32.6,23.4,'#fff'],[67.4,23.4,'#fff']].map(([x,y,c])=>`<path d="M${x} ${y-1.3}l.4 .9.9.4-.9.4-.4.9-.4-.9-.9-.4.9-.4z" fill="${c}"/>`).join(''),
+ glitter:c=>[[36,19],[39,17.8],[42,19],[58,19],[61,17.8],[64,19]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r=".4" fill="${c}"/>`).join('')
+};
+const MAQ=['Maquiagem',[['sem maquiagem',''],
+ ['natural com gloss',MK.blush('#f2708a',.4)+MK.boca('#e38c94',1)],
+ ['clean girl',MK.blush('#f08080',.35,3.2)+MK.luz+MK.boca('#d9898a',1)],
+ ['rosa coquette',MK.sombra('#f4a7c1',.7)+MK.blush('#ff6f91',.6,4)+MK.boca('#f07aa0',1)],
+ ['batom vermelho',MK.gatinho()+MK.boca('#c0242b',1)+MK.blush('#e86a6a',.3)],
+ ['delineado gatinho',MK.gatinho()+MK.boca('#c98a80')],
+ ['soft goth',MK.sombra('#3b2a40',.75)+MK.gatinho()+MK.boca('#5a1a2c',1)],
+ ['sardinhas',MK.sardas+MK.blush('#f2708a',.45)+MK.boca('#d98a8a',1)],
+ ['brilho Y2K',MK.sombra('#8fd0ee',.65)+MK.strass+MK.boca('#f6a9c8',1)],
+ ['glitter dourado',MK.sombra('#e3c06a',.7)+MK.glitter('#fff6c8')+MK.boca('#d98a8a',1)+MK.luz]],'28 6 44 40'];
+VEST.splice(VEST.findIndex(c=>c[0]=='Óculos'),0,MAQ);
 const FUNDO_I=0;
 const BODY=`<ellipse cx="50" cy="127" rx="19" ry="3" fill="#00000024"/>
 <path d="${LEGS}" fill="${FUR2}"/><path d="M38.4 86V120M55.4 86V120" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
@@ -646,15 +668,15 @@ const HEAD=`<ellipse cx="36" cy="11.6" rx="4" ry="3.4" fill="#7d5236"/><ellipse 
 <rect x="33.4" y="25.6" width="33.2" height="23" rx="10.6" fill="#93654a"/><path d="M36 29q14-4 28 0" stroke="#a87a5a" stroke-width="1" fill="none" opacity=".7"/><path d="M37 45.4Q50 50.4 63 45.4" stroke="#7d5236" stroke-width="1" fill="none" opacity=".6"/>
 <path d="M41.6 29.6q8.4-3.8 16.8 0q.6 3.8-8.4 4.4q-9-.6-8.4-4.4z" fill="#3b2618"/><path d="M43.6 29.2q2.2-1 4.4 0" stroke="#6e4a34" stroke-width=".6" fill="none"/>
 <path d="M45 30.8q1.5.8 2.1 2M55 30.8q-1.5.8-2.1 2" stroke="#1d120a" stroke-width=".85" fill="none" stroke-linecap="round"/>
-<path d="M50 34.2v3.6M45 38.6q5 3 10 0" stroke="#3b2618" stroke-width="1.05" fill="none" stroke-linecap="round"/>
+<path d="M50 34.2v3.4" stroke="#3b2618" stroke-width="1" stroke-linecap="round"/><path d="M45.6 38.4q2.2-1 4.4.2q2.2-1.2 4.4-.2q-1.8 2.8-4.4 2.8t-4.4-2.8z" fill="#c9837a"/><path d="M45.6 38.4q4.4 2.6 8.8 0" stroke="#5a3324" stroke-width=".6" fill="none"/>
 <circle cx="39" cy="22.6" r="3" fill="#24160d"/><circle cx="61" cy="22.6" r="3" fill="#24160d"/><circle cx="40.1" cy="21.5" r="1.05" fill="#fff"/><circle cx="62.1" cy="21.5" r="1.05" fill="#fff"/><circle cx="38.2" cy="23.7" r=".45" fill="#fff" opacity=".8"/><circle cx="60.2" cy="23.7" r=".45" fill="#fff" opacity=".8"/>
-<path d="M36.2 21l-1.7-.9M36.6 19.8l-1.2-1.4M63.8 21l1.7-.9M63.4 19.8l1.2-1.4" stroke="#24160d" stroke-width=".7" stroke-linecap="round"/>
-<ellipse cx="34.6" cy="30" rx="2.8" ry="1.7" fill="#f08a80" opacity=".42"/><ellipse cx="65.4" cy="30" rx="2.8" ry="1.7" fill="#f08a80" opacity=".42"/>`;
+<path d="M36.4 21.2l-2.4-.9M36.6 20l-2-1.7M37.6 19.3l-1.1-2.1M63.6 21.2l2.4-.9M63.4 20l2-1.7M62.4 19.3l1.1-2.1" stroke="#24160d" stroke-width=".75" stroke-linecap="round"/><path d="M36 22.4q3-3.6 6 0M58 22.4q3-3.6 6 0" stroke="#24160d" stroke-width=".9" fill="none"/>
+<ellipse cx="34.6" cy="30" rx="3" ry="1.8" fill="#f28a90" opacity=".5"/><ellipse cx="65.4" cy="30" rx="3" ry="1.8" fill="#f28a90" opacity=".5"/>`;
 const IX=n=>VEST.findIndex(c=>c[0]==n);
-const ORDEM=['Fundo','*BODY','Meias','Sapatos','Parte de baixo','Blusa','Casaco','Pescoço','Bolsa','*PAWS','Na mão','*HEAD','Óculos','Cabeça'];
+const ORDEM=['Fundo','*BODY','Meias','Sapatos','Parte de baixo','Blusa','Casaco','Pescoço','Bolsa','*PAWS','Na mão','*HEAD','Maquiagem','Óculos','Cabeça'];
 let esco=VEST.map(()=>0);
 const pick=(n,i)=>{const c=VEST[IX(n)];return c[1][i!=null?i:esco[IX(n)]][1]};
-const HT='translate(7.5 5) scale(.85)',CAB=['*HEAD','Óculos','Cabeça'];
+const HT='translate(7.5 5) scale(.85)',CAB=['*HEAD','Maquiagem','Óculos','Cabeça'];
 const montar=()=>DEFS+ORDEM.map(n=>{const x=n=='*BODY'?BODY:n=='*PAWS'?PAWS:n=='*HEAD'?HEAD:pick(n);return CAB.includes(n)?`<g transform="${HT}">${x}</g>`:x}).join('');
 let aba=1;
 const desenhaV=()=>{$('#capiV').innerHTML=montar();
@@ -664,7 +686,7 @@ const desenhaV=()=>{$('#capiV').innerHTML=montar();
 const fantasma=`<g opacity=".28">${BODY}${PAWS}<g transform="${HT}">${HEAD}</g></g>`;
 const desenhaAba=()=>{const c=VEST[aba];
  $('#abas').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i==aba));
- $('#pecas').innerHTML=c[1].map((o,j)=>`<button data-o="${j}" aria-label="${o[0]}"><svg viewBox="${c[2]}" aria-hidden="true">${aba==FUNDO_I?o[1]:(j?fantasma+(['Óculos','Cabeça'].includes(c[0])?`<g transform="${HT}">${o[1]}</g>`:o[1]):fantasma)}</svg><span>${o[0]}</span></button>`).join('');
+ $('#pecas').innerHTML=c[1].map((o,j)=>`<button data-o="${j}" aria-label="${o[0]}"><svg viewBox="${c[2]}" aria-hidden="true">${aba==FUNDO_I?o[1]:(j?fantasma+(['Maquiagem','Óculos','Cabeça'].includes(c[0])?`<g transform="${HT}">${o[1]}</g>`:o[1]):fantasma)}</svg><span>${o[0]}</span></button>`).join('');
  desenhaV()};
 $('#abas').innerHTML=VEST.map((c,i)=>`<button data-a="${i}">${c[0]}</button>`).join('');
 $('#abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;aba=+b.dataset.a;desenhaAba()};
@@ -675,6 +697,7 @@ esco[IX('Blusa')]=VEST[IX('Blusa')][1].findIndex(x=>x[0]=='baby tee branca');
 esco[IX('Parte de baixo')]=VEST[IX('Parte de baixo')][1].findIndex(x=>x[0]=='jeans wide leg');
 esco[IX('Sapatos')]=VEST[IX('Sapatos')][1].findIndex(x=>x[0]=='tênis retrô');
 esco[IX('Bolsa')]=1;
+esco[IX('Maquiagem')]=1;
 desenhaAba();
 
 /* memória */
