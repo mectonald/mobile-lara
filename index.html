@@ -108,6 +108,13 @@ footer .mao{font-size:30px}
 .bolha.cheia{transform:scale(1.8)}.bolha.solta{transition-duration:6s}
 .bolha svg{width:76px}
 .respira{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#fff;font-weight:800;font-size:20px}
+.lago{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px;border-radius:16px;background:linear-gradient(#9fcb8b,#6fa96a)}
+.toca{position:relative;aspect-ratio:1;border-radius:50%;padding:0;background:radial-gradient(ellipse at 50% 70%,#5f9fb4 0 55%,#3e7790 56% 62%,transparent 63%);overflow:hidden;touch-action:manipulation}
+.toca svg{position:absolute;left:8%;width:84%;bottom:-70%;transition:bottom .18s ease-out}
+.toca.sobe svg{bottom:18%}
+.toca.ganhou svg{bottom:18%}
+.toca .tg{position:absolute;left:58%;top:8%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffcf6b,#f08a1c);opacity:0;transition:opacity .15s}
+.toca.ganhou .tg{opacity:1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -261,14 +268,11 @@ footer .mao{font-size:30px}
   <p>Feitos com as coisas que você gosta. Não dá pra perder em nenhum, nem sendo bocó. Testei.</p>
 
   <div class="jogo">
-   <h3>Capivara e as tangerinas</h3>
-   <p>Arrasta a capivara pra pegar as tangerinas. A cada cinco ela te conta uma coisa. Ela é lenta igual você acordando, então paciência.</p>
-   <div class="campo" id="campo">
-    <span class="placar" id="placar">0 tangerinas</span>
-    <svg class="capi" id="capi" width="84" height="64" viewBox="0 0 84 64" aria-hidden="true"><use href="#capi" x="0" y="0" width="84" height="64"/></svg>
-    <div class="aviso" id="aviso" hidden></div>
-    <div class="capa" id="capaCapi"><div><p class="mao" style="font-size:28px">a capivara tá com fome</p><button id="iniCapi">começar</button></div></div>
-   </div>
+   <h3>Capivaras no lago</h3>
+   <p>As capivaras vão aparecendo no lago. Toca nelas pra dar uma tangerina. A cada cinco, uma delas te conta uma coisa.</p>
+   <div class="lago" id="lago"></div>
+   <div class="linha"><button id="iniLago">começar</button><span class="dica" id="lagoPl">0 tangerinas</span></div>
+   <p class="fim" id="lagoMsg" aria-live="polite"></p>
   </div>
 
   <div class="jogo">
@@ -427,23 +431,14 @@ const MOM=[
 ];
 $('#momentos').innerHTML=MOM.map(([t,d])=>`<li><b>${t}</b>${d}</li>`).join('');
 
-/* capivara */
-const campo=$('#campo'),capi=$('#capi'),aviso=$('#aviso');
-const FRASES=['Você deixa qualquer lugar mais leve.','Sua gentileza é rara, cuida bem dela.','Você é a pessoa que a capivara escolheria pra dividir o lago.','A capivara disse que você é bocó. Mas disse com carinho.','Pronto, a capivara tá cheia e feliz. Igual a gente quando fala com você.'];
-let px=50,tangs=[],pegas=0,rodando=false,ult=0,prox=0,timerAv;
-const pos=e=>{const r=campo.getBoundingClientRect();px=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));capi.style.left=px+'%'};
-capi.style.left='50%';
-campo.addEventListener('pointerdown',pos);campo.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType!=='mouse'||rodando)pos(e)});
-const avisa=t=>{aviso.textContent=t;aviso.hidden=false;clearTimeout(timerAv);timerAv=setTimeout(()=>aviso.hidden=true,3200)};
-const loop=t=>{
- if(!rodando)return;const dt=Math.min(40,t-(ult||t));ult=t;
- if(t>prox){const el=document.createElement('div');el.className='tang';const o={el,x:8+Math.random()*84,y:-30,v:.09+Math.random()*.05};el.style.left=o.x+'%';campo.appendChild(el);tangs.push(o);prox=t+900+Math.random()*500}
- const H=campo.clientHeight;
- tangs=tangs.filter(o=>{o.y+=o.v*dt;o.el.style.top=o.y+'px';
-  if(o.y>H-80&&o.y<H-40&&Math.abs(o.x-px)<11){o.el.remove();pegas++;$('#placar').textContent=pegas+(pegas==1?' tangerina':' tangerinas');if(pegas%5==0)avisa(FRASES[Math.min(pegas/5-1,4)]);if(pegas>=25){rodando=false;$('#capaCapi').hidden=false;$('#capaCapi').querySelector('p').textContent='a capivara agradece. jogar de novo?'}return false}
-  if(o.y>H){o.el.remove();return false}return true});
- requestAnimationFrame(loop)};
-$('#iniCapi').onclick=()=>{tangs.forEach(o=>o.el.remove());tangs=[];pegas=0;$('#placar').textContent='0 tangerinas';$('#capaCapi').hidden=true;rodando=true;ult=0;prox=0;requestAnimationFrame(loop)};
+/* capivaras no lago */
+const CAPI='<svg viewBox="0 0 84 64" aria-hidden="true"><ellipse cx="40" cy="60" rx="32" ry="3.5" fill="#00000022"/> <rect x="15" y="48" width="9" height="12" rx="4" fill="#6b432a"/><rect x="50" y="48" width="9" height="12" rx="4" fill="#6b432a"/> <path d="M6 40q0-20 30-21q20 0 30 6q4 4 2 14q-2 14-30 15q-32 0-32-14z" fill="#9b6a45"/> <path d="M14 46q20 8 44 0q-6 7-22 7t-22-7z" fill="#c99a72" opacity=".6"/> <path d="M14 30q6-4 12-2M22 26q6-3 12-1M34 25q6-2 11 0M12 37q5-3 10-2" stroke="#6b432a" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/> <rect x="24" y="48" width="9" height="12" rx="4" fill="#7a4f32"/><rect x="59" y="47" width="9" height="12" rx="4" fill="#7a4f32"/> <path d="M54 22q4-12 18-11q12 1 12 14q0 10-6 13q-8 4-18 1q-8-4-6-17z" fill="#9b6a45"/> <path d="M70 24q12-1 14 6q1 7-6 8q-8 0-10-6z" fill="#6b432a"/> <ellipse cx="79" cy="28" rx="1.6" ry="1.1" fill="#2a1a10"/> <path d="M74 35q3 2 6 0" stroke="#2a1a10" stroke-width="1.2" fill="none" stroke-linecap="round"/> <ellipse cx="58" cy="12" rx="4.5" ry="3.5" fill="#6b432a"/><ellipse cx="58" cy="12.5" rx="2.2" ry="1.6" fill="#c48a74"/> <ellipse cx="66" cy="20" rx="2.8" ry="2.4" fill="#2a1a10"/><circle cx="67" cy="19" r=".9" fill="#fff"/> <ellipse cx="65" cy="27" rx="3.5" ry="2" fill="#ff9e8a" opacity=".45"/></svg><span class="tg"></span>';
+const FRASES=['Você deixa qualquer lugar mais leve.','Sua gentileza é rara, cuida bem dela.','Você é a pessoa que a capivara escolheria pra dividir o lago.','A capivara disse que você é bocó. Mas disse com carinho.','Pronto, todas as capivaras de barriga cheia. Você é foda, soninho.'];
+const lago=$('#lago');lago.innerHTML=Array.from({length:9},(_,i)=>`<button class="toca" data-i="${i}" aria-label="buraco ${i+1}">${CAPI}</button>`).join('');
+const tocas=[...lago.children];let jogando=false,pts=0,tim;
+const sobe=()=>{if(!jogando)return;const livres=tocas.filter(t=>!t.classList.contains('sobe'));const t=livres[Math.floor(Math.random()*livres.length)];if(t){t.classList.add('sobe');setTimeout(()=>t.classList.remove('sobe'),1300)}tim=setTimeout(sobe,650)};
+lago.addEventListener('pointerdown',e=>{const t=e.target.closest('.toca');if(!jogando||!t||!t.classList.contains('sobe'))return;t.classList.remove('sobe');t.classList.add('ganhou');setTimeout(()=>t.classList.remove('ganhou'),600);pts++;$('#lagoPl').textContent=pts+(pts==1?' tangerina':' tangerinas');if(pts%5==0)$('#lagoMsg').textContent=FRASES[Math.min(pts/5-1,4)];if(pts>=25){jogando=false;clearTimeout(tim);$('#iniLago').textContent='jogar de novo';$('#iniLago').hidden=false}});
+$('#iniLago').onclick=()=>{pts=0;$('#lagoPl').textContent='0 tangerinas';$('#lagoMsg').textContent='';jogando=true;$('#iniLago').hidden=true;clearTimeout(tim);sobe()};
 
 /* memória */
 const BICHOS=['capi','baleia','gato','coelho','libelula','joaninha'];
