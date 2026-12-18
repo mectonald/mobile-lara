@@ -12,8 +12,18 @@ html,body{height:100%;background:#0d1a17;color:#f3ead8;font-family:Georgia,'Time
 #intro{background:radial-gradient(ellipse at 50% 30%,#21423a,#0b1714 72%);text-align:center;z-index:30}
 #intro canvas{position:absolute;inset:0;pointer-events:none}
 .para{font-size:13px;letter-spacing:.4em;text-transform:uppercase;color:#9fd6c6;margin-bottom:20px;position:relative}
-.poema{font-style:italic;font-size:17px;line-height:1.8;max-width:340px;position:relative}
-.poema p{opacity:0;transform:translateY(10px);filter:blur(4px);transition:all 1.4s ease}
+.poema{font-style:italic;font-size:19px;line-height:1.9;max-width:340px;position:relative;text-shadow:0 0 18px rgba(159,214,198,.25)}
+.tit{position:relative;font-size:30px;letter-spacing:.06em;color:#f6c978;opacity:0;transition:opacity 2s;text-shadow:0 0 24px rgba(246,201,120,.35)}
+.tit.v{opacity:1}
+.sep{position:relative;width:0;height:1px;background:linear-gradient(90deg,transparent,#9fd6c6,transparent);margin:14px auto 22px;transition:width 2s .3s}
+.sep.v{width:160px}
+#intro>*{transition:opacity 1s}
+#intro.out>*:not(#frase):not(canvas){opacity:0!important;pointer-events:none}
+#frase{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.3;padding:30px;font-size:34px;color:#f6c978;text-align:center;pointer-events:none;text-shadow:0 0 30px rgba(246,201,120,.55)}
+#frase span{display:inline-block;opacity:0;transform:translateY(14px) scale(.9);filter:blur(6px);transition:all 1.1s cubic-bezier(.2,.8,.2,1)}
+#frase.v span{opacity:1;transform:none;filter:none}
+#intro.fade{opacity:0;transition:opacity 1.6s}
+.poema p{opacity:0;transform:translateY(12px);filter:blur(5px);transition:all 1.8s cubic-bezier(.2,.8,.2,1)}
 .poema p.v{opacity:1;transform:none;filter:none}
 .frase{margin-top:24px;font-size:23px;color:#f6c978;font-style:normal}
 .btn{margin-top:32px;background:rgba(255,255,255,.05);border:1px solid #9fd6c6;color:#f3ead8;padding:13px 38px;border-radius:30px;font:inherit;font-size:16px;letter-spacing:.1em;opacity:0;transition:opacity 1.5s;position:relative}
@@ -55,7 +65,7 @@ html,body{height:100%;background:#0d1a17;color:#f3ead8;font-family:Georgia,'Time
 
 <div id="intro" class="scr on">
   <canvas id="ic"></canvas>
-  <div class="para">para a Lara</div>
+  <div class="para">para a Lara</div><div class="tit">Libélula</div><div class="sep"></div>
   <div class="poema" id="poema">
     <p>Antes das asas, houve o fundo do rio,</p>
     <p>a água turva, o escuro, o frio,</p>
@@ -64,9 +74,9 @@ html,body{height:100%;background:#0d1a17;color:#f3ead8;font-family:Georgia,'Time
     <p>rompe devagar a casca que a prendia</p>
     <p>e abre ao sol as asas de vidro.</p>
     <p>O que parecia fim era só espera.</p>
-    <p class="frase">Depois do medo vem a vida.</p>
   </div>
   <button class="btn" id="entrar">entrar na vila</button>
+  <div id="frase"><div><span>Depois</span> <span>do</span> <span>medo</span></div><div><span>vem</span> <span>a</span> <span>vida.</span></div></div>
 </div>
 
 <canvas id="c"></canvas>
@@ -798,10 +808,14 @@ mb.addEventListener('pointerdown',e=>{e.stopPropagation();ensureAudio();MUTE=!MU
   for(const d of ds){const X=innerWidth/2+Math.cos(t0*.35+d.s)*innerWidth*.42,Y=innerHeight/2+Math.sin(t0*.5+d.s*1.7)*innerHeight*.42;const ang=Math.atan2(Math.cos(t0*.5+d.s*1.7)*.5*innerHeight,-Math.sin(t0*.35+d.s)*.35*innerWidth);x.globalAlpha=Math.min(1,t0/3)*.8;dragonfly(X,Y,1,t0+d.s,d.h,ang);x.globalAlpha=1}
   ctx=main;requestAnimationFrame(step)};step()})();
 const ps=[...document.querySelectorAll('#poema p')];
-ps.forEach((p,i)=>setTimeout(()=>p.classList.add('v'),700+i*1100+(i===ps.length-1?700:0)));
-setTimeout(()=>$('entrar').classList.add('v'),700+ps.length*1100+1400);
-$('entrar').onclick=()=>{tone(523,.5);setTimeout(()=>tone(784,.6),150);$('intro').classList.remove('on');scene='village';
- setTimeout(()=>{if(!FLAGS.welcome){FLAGS.welcome=true;store.set('flags',FLAGS);say('Prefeita Dalva',DALVA[0]);dalvaI=1}},500)};
+setTimeout(()=>document.querySelector('.tit').classList.add('v'),300);setTimeout(()=>document.querySelector('.sep').classList.add('v'),700);
+ps.forEach((p,i)=>setTimeout(()=>p.classList.add('v'),1500+i*1500));
+setTimeout(()=>$('entrar').classList.add('v'),1500+ps.length*1500+600);
+$('entrar').onclick=()=>{if($('intro').classList.contains('out'))return;tone(523,.6);setTimeout(()=>tone(659,.6),220);setTimeout(()=>tone(784,.9),440);
+ $('intro').classList.add('out');const sp=[...document.querySelectorAll('#frase span')];
+ setTimeout(()=>sp.forEach((x,i)=>setTimeout(()=>{x.style.opacity=1;x.style.transform='none';x.style.filter='none'},i*380)),900);
+ setTimeout(()=>{scene='village';$('intro').classList.add('fade')},900+sp.length*380+2600);
+ setTimeout(()=>{$('intro').classList.remove('on');if(!FLAGS.welcome){FLAGS.welcome=true;store.set('flags',FLAGS);say('Prefeita Dalva',DALVA[0]);dalvaI=1}},900+sp.length*380+4300)};
 requestAnimationFrame(loop);
 </script>
 </body>
