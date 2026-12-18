@@ -263,7 +263,7 @@ const HOUSES=[
  {id:'tico',name:'Casa da Dona Cláudia',x:78,y:330,wall:'#f3ead8',roof:'#5d8fc9',roof2:'#4876ad'},
  {id:'mel',name:'Casa da Ana Júlia',x:322,y:330,wall:'#fdf1dc',roof:'#f2b84b',roof2:'#d99c2e'},
  {id:'cida',name:'Escola de Dança',x:78,y:640,wall:'#f1ebe3',roof:'#9a6fb0',roof2:'#7f5797'},
- {id:'bento',name:'Celeiro',x:322,y:640,wall:'#c94a3c',roof:'#7a3a2e',roof2:'#5e2c22',barn:1}];
+ {id:'bento',name:'Cocheira',x:322,y:640,wall:'#c94a3c',roof:'#7a3a2e',roof2:'#5e2c22',barn:1}];
 const TREES=[];for(let y=40;y<880;y+=70){TREES.push({x:14,y:y+R(-8,8),r:R(20,26)});TREES.push({x:386,y:y+35+R(-8,8),r:R(20,26)})}
 for(let x=60;x<360;x+=55)if(Math.abs(x-200)>60)TREES.push({x,y:42+R(-6,6),r:R(18,24)});
 TREES.push({x:150,y:560,r:18},{x:255,y:250,r:16},{x:140,y:240,r:16});
@@ -445,7 +445,7 @@ const ROOMS={
    [['Lívia','Você promete que vai me dar aula toda semana?'],['Lara','Prometo.'],['Lívia','Promessa de dedinho!']]]}],items:[
   {hit:[40,wb-150,360,wb-30],pt:[200,wb+40],draw(){ctx.fillStyle='#e9eef5';ctx.fillRect(40,wb-150,320,120);ctx.fillStyle='#cfe3f3';ctx.fillRect(46,wb-144,308,108);ctx.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<4;i++)ctx.fillRect(70+i*80,wb-140,8,100);ctx.strokeStyle='#c9965f';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(30,wb+6);ctx.lineTo(370,wb+6);ctx.stroke();ctx.fillStyle='#a0714a';ctx.fillRect(36,wb+6,5,18);ctx.fillRect(200,wb+6,5,18);ctx.fillRect(360,wb+6,5,18)},act:()=>{room.spin=1.6;tone(523,.2);setTimeout(()=>tone(659,.2),150);setTimeout(()=>tone(784,.3),300);setTimeout(()=>say('Professora',['Linda pirueta! Viu, Lívia? É assim que se faz.']),900)}},
   {draw(){plant(30,wb+200);plant(370,wb+200)}}]}),
- bento:(wb,rh)=>({name:'Celeiro',wall:(wb)=>{ctx.fillStyle='#9c5a3a';ctx.fillRect(0,0,400,wb);ctx.strokeStyle='#7d4630';ctx.lineWidth=2;for(let x=0;x<400;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,wb);ctx.stroke()}},floor:(wb,rh)=>{ctx.fillStyle='#c9a46a';ctx.fillRect(0,wb,400,rh-wb);ctx.strokeStyle='#e2c58a';ctx.lineWidth=1.5;for(let i=0;i<90;i++){const x=(i*53)%400,y=wb+(i*37)%(rh-wb);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+8,y-3);ctx.stroke()}},
+ bento:(wb,rh)=>({name:'Cocheira',wall:(wb)=>{ctx.fillStyle='#9c5a3a';ctx.fillRect(0,0,400,wb);ctx.strokeStyle='#7d4630';ctx.lineWidth=2;for(let x=0;x<400;x+=24){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,wb);ctx.stroke()}},floor:(wb,rh)=>{ctx.fillStyle='#c9a46a';ctx.fillRect(0,wb,400,rh-wb);ctx.strokeStyle='#e2c58a';ctx.lineWidth=1.5;for(let i=0;i<90;i++){const x=(i*53)%400,y=wb+(i*37)%(rh-wb);ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+8,y-3);ctx.stroke()}},
   npcs:[
   {name:'Relâmpago',horse:'#6b3f22',mane:'#2a1a10',champ:1,x:60,y:wb+70,lines:[
    [['Relâmpago','LARA! Você veio! Olha minha crina toda arrepiada de felicidade!'],['Relâmpago','Fui campeão de hipismo, sabia? Mas a medalha é metade sua.'],['Relâmpago','Ninguém cuidou de mim como você. Obrigado por nunca desistir de mim.']],
